@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Countdown } from "@/components/Countdown";
@@ -6,9 +7,26 @@ import { Page } from "@/components/Page";
 import { MAX_BONUS, MAX_OSNOVNO, MAX_UKUPNO, SEGMENTI } from "@/config/quiz.config";
 import { getDanasnjaIgra } from "@/lib/plays";
 
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+const STRUKTURA = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Čik Pogodi!",
+  alternateName: ["Cikpogodi", "Čik pogodi", "Cik pogodi", "cikpogodi.online"],
+  url: "https://cikpogodi.online/",
+  inLanguage: "sr-Latn",
+  description: "Dnevni kviz: pet mini igara, jedan pokušaj dnevno — pogodi pesmu, cenu, šta se više gugla i domaći film.",
+};
+
 export default function Pocetna() {
   return (
     <Page logo={false} pocetna>
+      <script
+        type="application/ld+json"
+        // Gugl iz ovoga zna kako se sajt zove i pod kojim imenima ga ljudi traže.
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUKTURA) }}
+      />
       <section className="stack pocetna-hero" style={{ gap: 14 }}>
         <h1 className="logo">
           <span className="logo-cik">ČIK</span>
