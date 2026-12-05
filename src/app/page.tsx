@@ -9,6 +9,26 @@ import { getDanasnjaIgra } from "@/lib/plays";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
+/** Kratka pitanja i odgovori: ljudima objašnjavaju igru, a Guglu kažu kako se sajt zove. */
+const PITANJA = [
+  {
+    q: "Šta je Čik Pogodi (cikpogodi)?",
+    a: "Čik Pogodi je besplatan dnevni kviz na srpskom. Svaki dan pet mini igara: pogodi pesmu, pogodi cenu, šta se više gugla, domaći film ili seriju i džoker pitanje.",
+  },
+  {
+    q: "Koliko puta dnevno može da se igra?",
+    a: "Jednom. Nova igra stiže svake noći u ponoć, a svi igrači dobijaju ista pitanja, pa se rezultati porede na rang listi.",
+  },
+  {
+    q: "Da li se plaća?",
+    a: "Ne. Čik Pogodi je besplatan; nalog ti treba samo da bi se tvoj rezultat računao na rang listi.",
+  },
+  {
+    q: "Gde se igra?",
+    a: "Na sajtu cikpogodi.online, u pregledaču na telefonu ili računaru — bez instaliranja aplikacije.",
+  },
+];
+
 const STRUKTURA = {
   "@context": "https://schema.org",
   "@type": "WebSite",
@@ -19,6 +39,12 @@ const STRUKTURA = {
   description: "Dnevni kviz: pet mini igara, jedan pokušaj dnevno — pogodi pesmu, cenu, šta se više gugla i domaći film.",
 };
 
+const FAQ = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: PITANJA.map((p) => ({ "@type": "Question", name: p.q, acceptedAnswer: { "@type": "Answer", text: p.a } })),
+};
+
 export default function Pocetna() {
   return (
     <Page logo={false} pocetna>
@@ -27,9 +53,11 @@ export default function Pocetna() {
         // Gugl iz ovoga zna kako se sajt zove i pod kojim imenima ga ljudi traže.
         dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUKTURA) }}
       />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ) }} />
       <section className="stack pocetna-hero" style={{ gap: 14 }}>
         <h1 className="logo">
-          <span className="logo-cik">ČIK</span>
+          {/* Razmak je bitan: bez njega Gugl naslov čita kao „ČIKPogodi!”, a ljudi kucaju „čik pogodi”. */}
+          <span className="logo-cik">ČIK</span>{" "}
           <span className="logo-pogodi">Pogodi!</span>
         </h1>
         <p className="lead">
@@ -98,6 +126,20 @@ export default function Pocetna() {
             </span>
           </span>
           <span className="score-total-n">{MAX_UKUPNO}</span>
+        </div>
+      </section>
+
+      <section className="stack" aria-labelledby="sta-je">
+        <h2 id="sta-je" className="h2">
+          Šta je Čik Pogodi?
+        </h2>
+        <div className="faq">
+          {PITANJA.map((p) => (
+            <details key={p.q} className="faq-item">
+              <summary>{p.q}</summary>
+              <p>{p.a}</p>
+            </details>
+          ))}
         </div>
       </section>
     </Page>
