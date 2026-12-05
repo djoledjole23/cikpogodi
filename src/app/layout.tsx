@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SAJT),
   title: {
     // „Cikpogodi” (bez kvačice, spojeno) je ono što ljudi kucaju u Gugl, pa mora da stoji u naslovu.
-    default: "Čik Pogodi! (Cikpogodi) – dnevni kviz",
+    default: "Čik Pogodi – Cikpogodi dnevni kviz",
     template: "%s · Čik Pogodi!",
   },
   description:

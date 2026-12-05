@@ -252,6 +252,44 @@ input {
 
 /* ───── logo ───── */
 
+.faq {
+  display: grid;
+  gap: 8px;
+}
+
+.faq-item {
+  border-radius: 16px;
+  background: var(--surface);
+  padding: 14px 16px;
+}
+
+.faq-item summary {
+  cursor: pointer;
+  font-weight: 800;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  float: right;
+  color: var(--red);
+  font-weight: 800;
+}
+
+.faq-item[open] summary::after {
+  content: "–";
+}
+
+.faq-item p {
+  margin: 10px 0 0;
+  color: var(--muted, inherit);
+  line-height: 1.5;
+}
+
 .logo {
   display: flex;
   flex-direction: column;
