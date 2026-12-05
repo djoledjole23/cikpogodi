@@ -13,19 +13,25 @@ const SAJT = process.env.NEXT_PUBLIC_SITE_URL ?? "https://cikpogodi.online";
 export const metadata: Metadata = {
   metadataBase: new URL(SAJT),
   title: {
-    default: "Čik Pogodi! – dnevni kviz",
+    // „Cikpogodi” (bez kvačice, spojeno) je ono što ljudi kucaju u Gugl, pa mora da stoji u naslovu.
+    default: "Čik Pogodi! (Cikpogodi) – dnevni kviz",
     template: "%s · Čik Pogodi!",
   },
   description:
-    "Pet mini igara, jedan pokušaj dnevno. Pogodi pesmu, cenu, šta se više gugla i film, pa vidi gde si na rang listi.",
+    "Cikpogodi – dnevni kviz za Srbiju: pet mini igara, jedan pokušaj dnevno. Pogodi pesmu, cenu, šta se više gugla i domaći film, pa vidi gde si na rang listi.",
   applicationName: "Čik Pogodi!",
+  keywords: ["cikpogodi", "čik pogodi", "cik pogodi", "dnevni kviz", "kviz", "pogodi pesmu", "pogodi cenu", "domaći filmovi kviz", "online kviz Srbija"],
   openGraph: {
     type: "website",
     locale: "sr_RS",
     siteName: "Čik Pogodi!",
     title: "Čik Pogodi! – dnevni kviz",
     description: "Pet mini igara, jedan pokušaj dnevno. Svi dobijaju ista pitanja.",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Čik Pogodi! – dnevni kviz" }],
   },
+  twitter: { card: "summary_large_image", images: ["/og.png"] },
+  // Kad Search Console da kod za potvrdu (metoda „HTML tag”), upiše se u Vercel kao GOOGLE_SITE_VERIFICATION.
+  verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
   appleWebApp: { capable: true, title: "Čik Pogodi!", statusBarStyle: "black-translucent" },
 };
 
