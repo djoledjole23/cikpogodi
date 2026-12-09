@@ -8,7 +8,9 @@ const nextConfig: NextConfig = {
   cacheComponents: !naCloudflareu,
   partialPrefetching: !naCloudflareu,
   // PGlite (lokalna baza za razvoj) nosi WASM fajl: ne pakuj ga, učitaj iz node_modules.
-  serverExternalPackages: ["@electric-sql/pglite"],
+  // postgres: na Cloudflare-u mora da se uzme njegova „workerd” verzija (cloudflare:sockets),
+  // jer Node TLS nadogradnja veze tamo ne radi. Zato ga Next ne pakuje, nego OpenNext.
+  serverExternalPackages: ["@electric-sql/pglite", ...(naCloudflareu ? ["postgres"] : [])],
   // Dnevni posao koji dopunjava pitanja čita data/ i gleda koje slike postoje u public/,
   // pa ti fajlovi moraju da uđu u paket te funkcije.
   outputFileTracingIncludes: {
