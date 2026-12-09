@@ -12,6 +12,8 @@
   // Isti noćni poslovi kao na Vercelu (vreme je UTC).
   "triggers": { "crons": ["0 2 * * *", "0 21 * * *"] },
   "observability": { "enabled": true },
+  // Promenljive unete na Cloudflare sajtu ostaju i posle novog deploya sa GitHub-a.
+  "keep_vars": true,
   "vars": {
     "NEXT_PUBLIC_SITE_URL": "https://cikpogodi.online"
   }
