@@ -1,0 +1,13 @@
+# Cloudflare: koliko dugo browser čuva fajlove (na Vercelu isto radi next.config.ts → headers).
+/kadrovi/*
+  Cache-Control: public, max-age=31536000, immutable
+/joker/*
+  Cache-Control: public, max-age=31536000, immutable
+/artikli/*
+  Cache-Control: public, max-age=2592000
+/icons/*
+  Cache-Control: public, max-age=604800
+/og.png
+  Cache-Control: public, max-age=604800
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable

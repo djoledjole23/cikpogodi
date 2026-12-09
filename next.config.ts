@@ -1,8 +1,12 @@
 import type { NextConfig } from "next";
 
+// Cloudflare (OpenNext) još ne podržava Cache Components: tamo se gradi bez njih (strane se tada
+// računaju na zahtev ili su statične, igra radi isto). Vercel gradi kao i do sada.
+const naCloudflareu = process.env.CP_CLOUDFLARE === "1";
+
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  cacheComponents: !naCloudflareu,
+  partialPrefetching: !naCloudflareu,
   // PGlite (lokalna baza za razvoj) nosi WASM fajl: ne pakuj ga, učitaj iz node_modules.
   serverExternalPackages: ["@electric-sql/pglite"],
   // Dnevni posao koji dopunjava pitanja čita data/ i gleda koje slike postoje u public/,
