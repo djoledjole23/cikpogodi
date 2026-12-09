@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { Suspense } from "react";
-import { getIgrac } from "@/lib/auth";
+import { NalogLink } from "./NalogLink";
 import { SoundToggle } from "./SoundToggle";
 
-/** Zaglavlje. `logo` se gasi na početnoj, gde je veliki logo odmah ispod. */
+/** Zaglavlje. `logo` se gasi na početnoj, gde je veliki logo odmah ispod. Nema ničeg što zavisi od servera,
+ *  pa su strane gotove unapred (CDN), a deo sa nalogom popunjava browser. */
 export function Header({ logo = true }: { logo?: boolean }) {
   return (
     <header className="header">
@@ -13,31 +13,12 @@ export function Header({ logo = true }: { logo?: boolean }) {
             Čik&nbsp;<span>Pogodi!</span>
           </Link>
         )}
-        <Link href="/rang-lista" className="nav-link">
+        <Link href="/rang-lista" className="nav-link" prefetch={false}>
           Rang lista
         </Link>
-        {/* Deo koji zavisi od naloga stiže naknadno, da ne koči ostatak strane. */}
-        <Suspense fallback={null}>
-          <NalogLink />
-        </Suspense>
+        <NalogLink />
       </nav>
       <SoundToggle />
     </header>
-  );
-}
-
-async function NalogLink() {
-  const igrac = await getIgrac();
-  if (!igrac) {
-    return (
-      <Link href="/prijava" className="nav-link">
-        Prijavi se
-      </Link>
-    );
-  }
-  return (
-    <Link href="/nalog" className="nav-link nav-link-nalog">
-      {igrac.username ?? "Moj nalog"}
-    </Link>
   );
 }

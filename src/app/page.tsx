@@ -162,7 +162,7 @@ async function StanjeIgre() {
             </p>
             <p className="small">
               {igra.lista === "counted" ? (
-                <Link href="/rang-lista" className="text-link">
+                <Link href="/rang-lista" className="text-link" prefetch={false}>
                   {igra.mesto ? `Ti si ${igra.mesto}. na današnjoj listi` : "Rezultat je na rang listi"}
                 </Link>
               ) : igra.lista === "pending" ? (

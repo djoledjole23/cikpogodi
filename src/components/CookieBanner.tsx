@@ -30,7 +30,7 @@ export function CookieBanner() {
       <div className="cookie-box">
         <p>
           Koristimo samo kolačiće bez kojih igra ne radi (prijava i jedna igra dnevno).{" "}
-          <Link href="/pravila-privatnosti">Više</Link>
+          <Link href="/pravila-privatnosti" prefetch={false}>Više</Link>
         </p>
         <button
           type="button"

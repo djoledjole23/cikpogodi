@@ -6,8 +6,9 @@ export function napraviPostgres(url: string): Db {
   const sql = postgres(url, {
     // Pooler u transakcionom režimu ne podržava pripremljene upite.
     prepare: false,
-    // Serverless: svaka instanca drži najviše jednu vezu, pooler deli ostalo.
-    max: 1,
+    // Vercel Fluid: jedna instanca služi više igrača istovremeno, pa sa jednom vezom svi čekaju u redu.
+    // 5 veza po instanci; Supabase pooler (transakcioni režim) ih deli na stvarne veze ka bazi.
+    max: 5,
     idle_timeout: 20,
     connect_timeout: 10,
     ssl: "require",

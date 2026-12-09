@@ -397,7 +397,7 @@ export function Igra() {
           <Poruka
             naslov="Ovde je danas već igrano"
             dugme={
-              <Link href="/prijava?next=/igra" className="btn">
+              <Link href="/prijava?next=/igra" className="btn" prefetch={false}>
                 Prijavi se
               </Link>
             }

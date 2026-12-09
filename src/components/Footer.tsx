@@ -8,8 +8,8 @@ export function Footer() {
         Trends
       </p>
       <nav aria-label="Pravne strane">
-        <Link href="/pravila-privatnosti">Pravila privatnosti</Link>
-        <Link href="/uslovi-koriscenja">Uslovi korišćenja</Link>
+        <Link href="/pravila-privatnosti" prefetch={false}>Pravila privatnosti</Link>
+        <Link href="/uslovi-koriscenja" prefetch={false}>Uslovi korišćenja</Link>
       </nav>
     </footer>
   );

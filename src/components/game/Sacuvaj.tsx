@@ -38,7 +38,7 @@ export function SacuvajRezultat({ stanje }: { stanje: Stanje }) {
           <OAuthDugmad next="/rang-lista" />
           <OAuthRazdvojnik />
           <RegistracijaForma next="/rang-lista" dugme="Pogledaj rang listu" />
-          <Link href="/prijava?next=/rang-lista" className="btn btn-ghost">
+          <Link href="/prijava?next=/rang-lista" className="btn btn-ghost" prefetch={false}>
             Već imaš nalog? Prijavi se
           </Link>
         </>

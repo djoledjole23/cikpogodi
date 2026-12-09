@@ -40,5 +40,5 @@ export async function obezbediIdentitet(izBrowsera: unknown): Promise<Identitet>
       maxAge: 60 * 60 * 24 * 400,
     });
   }
-  return { userId: igrac?.id ?? null, deviceId };
+  return { userId: igrac?.id ?? null, deviceId, ime: igrac?.username ?? null };
 }
