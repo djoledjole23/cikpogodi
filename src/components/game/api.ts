@@ -1,5 +1,6 @@
 "use client";
 
+import { zapamtiIme } from "@/components/NalogLink";
 import type { OdgovorServera, Stanje } from "@/lib/game/types";
 
 const KLJUC_UREDJAJA = "cp_uredjaj";
@@ -38,7 +39,11 @@ async function posalji<T>(telo: Record<string, unknown>, uPozadini = false): Pro
     throw new NijeNaRedu(podaci.stanje);
   }
   if (!odgovor.ok) throw new Error(`server ${odgovor.status}`);
-  return (await odgovor.json()) as T;
+  const podaci = (await odgovor.json()) as T;
+  // Zaglavlje u browseru prikazuje ime igrača; server ga javlja uz stanje igre.
+  const st = ((podaci as { stanje?: Stanje }).stanje ?? podaci) as Stanje;
+  if (st && typeof st === "object" && "prijavljen" in st && st.prijavljen && st.ime) zapamtiIme(st.ime);
+  return podaci;
 }
 
 export const api = {

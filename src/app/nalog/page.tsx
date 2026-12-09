@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { BrisanjeNalogaForma, KorisnickoImeForma } from "@/components/auth/forms";
+import { ZapamtiIme } from "@/components/NalogLink";
 import { Page } from "@/components/Page";
 import { getIgrac } from "@/lib/auth";
 import { odjava } from "@/lib/auth-actions";
@@ -27,6 +28,7 @@ async function Sadrzaj({ searchParams }: Pick<PageProps<"/nalog">, "searchParams
 
   return (
     <div className="stack-lg">
+      <ZapamtiIme ime={igrac.username} />
       {sp.sifra === "promenjena" && (
         <p className="form-ok" role="status">
           Lozinka je promenjena.

@@ -11,6 +11,8 @@ export type Identitet = {
   userId: string | null;
   /** Nasumična oznaka uređaja (kolačić + localStorage). */
   deviceId: string;
+  /** Korisničko ime prijavljenog igrača (za zaglavlje u browseru). */
+  ime?: string | null;
 };
 
 // ───── pitanja (bez odgovora) ─────
@@ -217,6 +219,8 @@ export type Stanje = {
   mesto?: number | null;
   /** Da li je igrač prijavljen i da li nalozi uopšte rade (Supabase povezan). Dodaje ih API ruta. */
   prijavljen?: boolean;
+  /** Korisničko ime prijavljenog igrača; browser ga pamti za zaglavlje. */
+  ime?: string | null;
   nalozi?: boolean;
   /** Baza je privremena (u memoriji): rezultat ne može da se sačuva. Samo na razvojnom računaru. */
   probnaBaza?: boolean;

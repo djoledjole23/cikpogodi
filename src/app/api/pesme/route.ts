@@ -20,6 +20,8 @@ export async function GET() {
   dodatne ??= ucitajKatalog(katalogJson);
   return NextResponse.json(
     { izvodjaci: spojiKatalog(redovi, dodatne) },
-    { headers: { "cache-control": "private, max-age=600" } },
+    // Isti spisak za sve igrače: Vercel CDN ga čuva sat vremena (i služi stari dok osvežava), pa se
+    // server pokreće par puta na sat umesto za svakog igrača.
+    { headers: { "cache-control": "public, max-age=600, s-maxage=3600, stale-while-revalidate=86400" } },
   );
 }

@@ -2,10 +2,17 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL, supabasePodesen } from "@/lib/supabase/env";
 
-/** Osvežava Supabase sesiju pre nego što se strana iscrta. */
+/** Supabase čuva sesiju u kolačiću `sb-<projekat>-auth-token` (ponekad podeljenom na .0, .1…). */
+const imaSesiju = (request: NextRequest) => request.cookies.getAll().some((k) => /^sb-.+-auth-token(\.\d+)?$/.test(k.name));
+
+/**
+ * Osvežava Supabase sesiju pre nego što se strana iscrta.
+ * Gost (bez kolačića sesije) nema šta da osvežava, pa se odmah propušta: to je većina poseta,
+ * a svaki poziv ovde je pokretanje servera na Vercelu.
+ */
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
-  if (!supabasePodesen()) return response;
+  if (!supabasePodesen() || !imaSesiju(request)) return response;
 
   const supabase = createServerClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
     cookies: {
@@ -28,6 +35,8 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|icons/|manifest.webmanifest|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|woff2?)$).*)",
+    // API rute same osvežavaju sesiju (route handler sme da upiše kolačić), a robots/sitemap/statične
+    // strane je ne trebaju — zato ne prolaze kroz proxy.
+    "/((?!api/|_next/static|_next/image|favicon.ico|icons/|manifest.webmanifest|robots.txt|sitemap.xml|pravila-privatnosti|uslovi-koriscenja|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|woff2?)$).*)",
   ],
 };
