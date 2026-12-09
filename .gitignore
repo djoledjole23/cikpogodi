@@ -45,3 +45,7 @@ next-env.d.ts
 
 # preuzeti sirovi podaci (spisak pesama sa Deezera, fotografije artikala pre obrade)
 /tmp/
+
+# Cloudflare (OpenNext)
+.open-next
+.wrangler
