@@ -34,7 +34,20 @@ function lokalnaDozvoljena(): boolean {
   return process.env.NODE_ENV !== "production" || process.env.CP_LOKALNA_BAZA === "1";
 }
 
+/**
+ * Cloudflare: veza sa bazom ne sme da se deli između zahteva (Workers to zabranjuju), pa
+ * cloudflare/worker.ts svakom zahtevu daje svoj kontejner. Hyperdrive drži prave veze ka
+ * Supabase-u otvorenim, pa je nova veza po zahtevu jeftina. Na Vercelu kontejnera nema.
+ */
+type ZahtevKes = { getStore(): Kes | undefined };
+const cfZahtev = globalThis as unknown as { __cpZahtev?: ZahtevKes };
+
 export function getDb(): Promise<Db | null> {
+  const poZahtevu = cfZahtev.__cpZahtev?.getStore();
+  if (poZahtevu) {
+    poZahtevu.db ??= napravi();
+    return poZahtevu.db;
+  }
   kes.__cpDb ??= {};
   kes.__cpDb.db ??= napravi();
   return kes.__cpDb.db;

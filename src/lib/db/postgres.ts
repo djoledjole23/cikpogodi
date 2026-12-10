@@ -3,6 +3,8 @@ import type { Db, Param } from "./types";
 
 /** Prava baza (Supabase Postgres preko „Transaction pooler” adrese). */
 export function napraviPostgres(url: string): Db {
+  // Cloudflare Hyperdrive: lokalna adresa unutar Cloudflare-a, bez TLS-a (Hyperdrive sam šifruje vezu ka Supabase-u).
+  const hyperdrive = /\.hyperdrive\.local(:|\/|$)/.test(url.split("@")[1] ?? "");
   const sql = postgres(url, {
     // Pooler u transakcionom režimu ne podržava pripremljene upite.
     prepare: false,
@@ -11,7 +13,7 @@ export function napraviPostgres(url: string): Db {
     max: 5,
     idle_timeout: 20,
     connect_timeout: 10,
-    ssl: "require",
+    ssl: hyperdrive ? false : "require",
   });
 
   const omotaj = (izvor: postgres.Sql | postgres.TransactionSql): Db => ({
