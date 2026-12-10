@@ -12,6 +12,9 @@
   // Isti noćni poslovi kao na Vercelu (vreme je UTC).
   "triggers": { "crons": ["0 2 * * *", "0 21 * * *"] },
   "observability": { "enabled": true },
+  // Kod se izvršava blizu baze (Irska), a ne blizu igrača: jedna akcija u igri je više upita
+  // zaredom, pa je kraći put do baze brži od kraćeg puta do igrača.
+  "placement": { "mode": "smart" },
   // Baza: Hyperdrive drži veze ka Supabase-u (Workers ne prihvataju Supabase sertifikat direktno).
   "hyperdrive": [
     {
