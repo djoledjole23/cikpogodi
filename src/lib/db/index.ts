@@ -35,18 +35,23 @@ function lokalnaDozvoljena(): boolean {
 }
 
 /**
- * Cloudflare: veza sa bazom ne sme da se deli između zahteva (Workers to zabranjuju), pa
- * cloudflare/worker.ts svakom zahtevu daje svoj kontejner. Hyperdrive drži prave veze ka
- * Supabase-u otvorenim, pa je nova veza po zahtevu jeftina. Na Vercelu kontejnera nema.
+ * Cloudflare: veza sa bazom ne sme da se deli između zahteva (Workers to zabranjuju: drugi zahtev
+ * na njoj samo visi). OpenNext za svaki zahtev drži svoj kontekst ({ env, ctx }) pod ovim simbolom,
+ * pa vezu pamtimo uz taj kontekst. Hyperdrive drži prave veze ka Supabase-u, pa je nova veza jeftina.
+ * Na Vercelu tog konteksta nema i veza se deli kao i do sada.
  */
-type ZahtevKes = { getStore(): Kes | undefined };
-const cfZahtev = globalThis as unknown as { __cpZahtev?: ZahtevKes };
+const poZahtevu = new WeakMap<object, Kes>();
+function cfKontekst(): object | undefined {
+  return (globalThis as Record<symbol, object | undefined>)[Symbol.for("__cloudflare-context__")];
+}
 
 export function getDb(): Promise<Db | null> {
-  const poZahtevu = cfZahtev.__cpZahtev?.getStore();
-  if (poZahtevu) {
-    poZahtevu.db ??= napravi();
-    return poZahtevu.db;
+  const k = cfKontekst();
+  if (k) {
+    let z = poZahtevu.get(k);
+    if (!z) poZahtevu.set(k, (z = {}));
+    z.db ??= napravi();
+    return z.db;
   }
   kes.__cpDb ??= {};
   kes.__cpDb.db ??= napravi();
