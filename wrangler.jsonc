@@ -9,8 +9,9 @@
     "binding": "ASSETS"
   },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "cikpogodi" }],
-  // Isti noćni poslovi kao na Vercelu (vreme je UTC).
-  "triggers": { "crons": ["0 2 * * *", "0 21 * * *"] },
+  // Noćni poslovi (vreme je UTC): dok sajt radi na Vercelu, tamo se i vrte, pa su ovde ugašeni
+  // da se ne bi pokretali dvaput. Na dan prelaska vratiti: ["0 2 * * *", "0 21 * * *"].
+  "triggers": { "crons": [] },
   "observability": { "enabled": true },
   // Kod se izvršava blizu baze (Irska), a ne blizu igrača: jedna akcija u igri je više upita
   // zaredom, pa je kraći put do baze brži od kraćeg puta do igrača.
