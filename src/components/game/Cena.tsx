@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { IconCena, IconStikla } from "@/components/icons";
-import { din, ocistiUnosCene, procitajCenu } from "@/lib/format";
+import { ocistiUnosCene, procitajCenu } from "@/lib/format";
+import { REDOSLED, VALUTE, izaberiValutu, iznos, opisKursa, uDinare, useValuta, type Valuta } from "@/lib/valuta";
 import type { Ocena, PitanjeCena, PrikazCena } from "@/lib/game/types";
 import { sfx } from "@/lib/sound";
 import { Konfete, Nalepnica, Pecat, smanjenoKretanje, useBrojac } from "./efekti";
@@ -38,6 +39,31 @@ function Artikal({ naziv, kolicina, slika }: { naziv: string; kolicina: string; 
   );
 }
 
+/** Dinar, evro, marka ili denar: igrač iz regiona kuca cenu u svojoj valuti (pamti se na uređaju). */
+function IzborValute({ valuta, zakljucano }: { valuta: Valuta; zakljucano: boolean }) {
+  return (
+    <div className="g-valuta">
+      <div className="g-valuta-dugmad" role="radiogroup" aria-label="Valuta">
+        {REDOSLED.map((sifra) => (
+          <button
+            key={sifra}
+            type="button"
+            role="radio"
+            aria-checked={valuta.sifra === sifra}
+            aria-label={VALUTE[sifra].naziv}
+            className={valuta.sifra === sifra ? "izabrano" : undefined}
+            disabled={zakljucano}
+            onClick={() => izaberiValutu(sifra)}
+          >
+            {VALUTE[sifra].oznaka}
+          </button>
+        ))}
+      </div>
+      <p className="g-valuta-kurs">{valuta.sifra === "RSD" ? "Igraš van Srbije? Izaberi valutu" : `${opisKursa(valuta)} · kurs NBS`}</p>
+    </div>
+  );
+}
+
 // ───────────────────────── pitanje ─────────────────────────
 
 export function CenaPitanje({
@@ -51,6 +77,7 @@ export function CenaPitanje({
 }) {
   const [vrednost, setVrednost] = useState("");
   const polje = useRef<HTMLInputElement>(null);
+  const valuta = useValuta();
 
   useEffect(() => {
     polje.current?.focus({ preventScroll: true });
@@ -68,12 +95,16 @@ export function CenaPitanje({
           e.preventDefault();
           if (!mozeDaPosalje) return;
           sfx.klik();
-          naPotvrdi(unos);
+          // Server uvek dobija dinare.
+          naPotvrdi(uDinare(unos, valuta));
         }}
       >
-        <label htmlFor="g-cena" className="g-unos-natpis">
-          Koliko košta?
-        </label>
+        <div className="g-unos-glava">
+          <label htmlFor="g-cena" className="g-unos-natpis">
+            Koliko košta?
+          </label>
+          <IzborValute valuta={valuta} zakljucano={zakljucano} />
+        </div>
         <div className="g-unos-red">
           <div className="g-unos-polje">
             <input
@@ -91,7 +122,7 @@ export function CenaPitanje({
                 if (ocisceno !== null) setVrednost(ocisceno);
               }}
             />
-            <span aria-hidden="true">din</span>
+            <span aria-hidden="true">{valuta.oznaka}</span>
           </div>
           <button type="submit" className="btn g-unos-dugme" disabled={!mozeDaPosalje}>
             <IconStikla size={26} />
@@ -152,6 +183,8 @@ export function CenaOcena({
 }) {
   const nivo = ocena.poeni === ocena.maxPoena ? "pun" : ocena.poeni > 0 ? "pola" : "nula";
   const prava = useBrojac(p.prava, MERENJE_MS, 0);
+  const valuta = useValuta();
+  const din = (n: number) => iznos(n, valuta);
 
   const otkrijRef = useRef(naOtkrij);
   useEffect(() => {

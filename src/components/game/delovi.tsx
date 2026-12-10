@@ -5,7 +5,8 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { IconStrelica, IconVatra, SegmentIcon } from "@/components/icons";
 import { SoundToggle } from "@/components/SoundToggle";
 import { SEGMENTI } from "@/config/quiz.config";
-import { broj, din } from "@/lib/format";
+import { broj } from "@/lib/format";
+import { iznos, useValuta } from "@/lib/valuta";
 import { komentarSegmenta } from "@/lib/game/komentari";
 import { tekstZaDeljenje } from "@/lib/game/podeli";
 import type { Prikaz, SegmentStanje, Stanje } from "@/lib/game/types";
@@ -373,6 +374,21 @@ export function Kraj({ stanje }: { stanje: Stanje }) {
   );
 }
 
+/** Cene u rezultatu idu u valuti koju je igrač izabrao (u bazi su dinari). */
+function RedCena({ prikaz: p }: { prikaz: Extract<Prikaz, { vrsta: "cena" }> }) {
+  const valuta = useValuta();
+  return (
+    <>
+      <strong>
+        {p.naziv} <span className="muted">{p.kolicina}</span>
+      </strong>
+      <span>
+        Ti: {p.unos === null ? "bez odgovora" : iznos(p.unos, valuta)} · Prava: {iznos(p.prava, valuta)}
+      </span>
+    </>
+  );
+}
+
 function RedRezultata({ prikaz: p }: { prikaz: Prikaz }) {
   if (p.vrsta === "pesma") {
     const sek = (p.slusanoMs / 1000).toLocaleString("sr-Latn-RS", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -406,18 +422,7 @@ function RedRezultata({ prikaz: p }: { prikaz: Prikaz }) {
       </>
     );
   }
-  if (p.vrsta === "cena") {
-    return (
-      <>
-        <strong>
-          {p.naziv} <span className="muted">{p.kolicina}</span>
-        </strong>
-        <span>
-          Ti: {p.unos === null ? "bez odgovora" : din(p.unos)} · Prava: {din(p.prava)}
-        </span>
-      </>
-    );
-  }
+  if (p.vrsta === "cena") return <RedCena prikaz={p} />;
   const naziv = (strana: "a" | "b") => (strana === "a" ? p.a : p.b);
   return (
     <>
