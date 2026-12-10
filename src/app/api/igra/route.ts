@@ -93,7 +93,9 @@ export async function POST(request: NextRequest) {
       // Browser i server su se razišli (dupli klik, drugi tab, isteklo vreme): pošalji sveže stanje.
       return NextResponse.json({ greska: e.kod, stanje: await dopuni(await stanjeIgre(db, ident, datum)) }, { status: 409 });
     }
-    console.error("[igra]", e);
+    // Ime, poruka i kod greške u jednom redu (Cloudflare logovi inače prikažu samo stack).
+    const g = e as { name?: string; message?: string; code?: string; cause?: unknown };
+    console.error("[igra]", `${g?.name ?? ""}: ${g?.message ?? String(e)} ${g?.code ?? ""}`, g?.cause ? String(g.cause) : "", e);
     return NextResponse.json({ greska: "server" }, { status: 500 });
   }
 }
