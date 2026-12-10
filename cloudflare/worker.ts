@@ -15,7 +15,7 @@ const zahtev = new AsyncLocalStorage<{ db?: Promise<unknown> }>();
 function obradi(req: Request, env: Env, ctx: Ctx): Promise<Response> {
   // Baza ide preko Hyperdrive-a (on drži veze ka Supabase-u i prihvata njegov sertifikat).
   // OpenNext prepisuje process.env iz env-a na svakom zahtevu, pa adresu menjamo u env-u.
-  const envZaNext = env.HYPERDRIVE?.connectionString ? { ...env, DATABASE_URL: env.HYPERDRIVE.connectionString } : env;
+  const envZaNext = env.HYPERDRIVE?.connectionString ? { ...env, DATABASE_URL: env.HYPERDRIVE.connectionString, CP_HYPERDRIVE: "1" } : env;
   return zahtev.run({}, () => handler.fetch(req, envZaNext, ctx));
 }
 
