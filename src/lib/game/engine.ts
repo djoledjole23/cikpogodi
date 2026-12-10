@@ -31,7 +31,7 @@ async function upisiNaListu(db: Db, playId: string): Promise<StanjeListe> {
   const [red] = await db.query<{ lista: StanjeListe }>(
     `update public.plays p set leaderboard_status = case
          when p.user_id is null or p.status <> 'finished' then p.leaderboard_status
-         when exists (select 1 from auth.users u where u.id = p.user_id and u.email_confirmed_at is not null) then 'counted'
+         when public.nalog_potvrdjen(p.user_id) then 'counted'
          else 'pending' end
      where p.id = $1::uuid
      returning leaderboard_status as lista`,
