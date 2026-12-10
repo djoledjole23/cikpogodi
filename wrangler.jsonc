@@ -13,7 +13,14 @@
   "triggers": { "crons": ["0 2 * * *", "0 21 * * *"] },
   "observability": { "enabled": true },
   // Baza: Hyperdrive drži veze ka Supabase-u (Workers ne prihvataju Supabase sertifikat direktno).
-  "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "92d69d63a0964ebe9a070f66dd057feb" }],
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "92d69d63a0964ebe9a070f66dd057feb",
+      // Samo za lokalno pokretanje (wrangler ga traži i u buildu); na Cloudflare-u se ne koristi.
+      "localConnectionString": "postgresql://postgres:postgres@localhost:5432/postgres"
+    }
+  ],
   // Promenljive unete na Cloudflare sajtu ostaju i posle novog deploya sa GitHub-a.
   "keep_vars": true,
   "vars": {
