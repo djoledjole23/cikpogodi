@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 // Fontovi su u paketu (bez zahteva ka Google-u): Baloo 2 za naslove, Nunito za tekst.
 import "@fontsource/baloo-2/800.css";
 import "@fontsource/nunito/600.css";
@@ -48,7 +49,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         {children}
         <CookieBanner />
-        {/* Brojanje poseta na Vercelu: bez kolačića i bez praćenja pojedinačnog igrača. */}
+        {/* Brojanje poseta: Cloudflare Web Analytics, besplatno, bez kolačića i bez praćenja pojedinačnog
+            igrača. Zahtev ide ka Cloudflare-u, ne ka našem serveru, pa ne troši naše zahteve. */}
+        <Script
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "3ef849623dd345579b3ed4265001fc90"}'
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
