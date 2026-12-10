@@ -7,6 +7,7 @@ import "@fontsource/nunito/700.css";
 import "@fontsource/nunito/800.css";
 import "./globals.css";
 import { CookieBanner } from "@/components/CookieBanner";
+import { Praznici } from "@/components/Praznici";
 
 const SAJT = process.env.NEXT_PUBLIC_SITE_URL ?? "https://cikpogodi.online";
 
@@ -47,6 +48,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="sr-Latn">
       <body>
+        {/* Novogodišnji izgled: pali se i gasi sam po datumu (1.12. – 14.1.). */}
+        <Praznici />
         {children}
         <CookieBanner />
         {/* Brojanje poseta: Cloudflare Web Analytics, besplatno, bez kolačića i bez praćenja pojedinačnog
