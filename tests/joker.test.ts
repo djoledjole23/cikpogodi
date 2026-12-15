@@ -42,7 +42,7 @@ beforeAll(async () => {
     proizvodi: proizvodi.proizvodi,
     datumCenovnika: proizvodi.datumCenovnika,
     pesme: ucitajPesme(json("songs.json")).pesme,
-    filmovi: ucitajFilmove(json("films.json"), postojeciKadrovi(koren)).filmovi,
+    filmovi: ucitajFilmove(json("films.json"), postojeciKadrovi(koren)),
     jokeri: ucitani.pitanja.filter((j) => j.datum !== BEZ),
     trendovi: ucitajTrendove(json("trends.json")),
     pocetak: SA,

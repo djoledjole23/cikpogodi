@@ -34,7 +34,7 @@ const trendovi = ucitajTrendove(JSON.parse(readFileSync(join(koren, "data", "tre
 const pesme = ucitajPesme(JSON.parse(readFileSync(join(koren, "data", "songs.json"), "utf8")));
 const filmovi = ucitajFilmove(JSON.parse(readFileSync(join(koren, "data", "films.json"), "utf8")), postojeciKadrovi(koren));
 const jokeri = ucitajJokere(JSON.parse(readFileSync(join(koren, "data", "joker.json"), "utf8")), postojeceSlikeJokera(koren));
-const sql = seedSql({ proizvodi: ucitani.proizvodi, datumCenovnika: ucitani.datumCenovnika, pesme: pesme.pesme, filmovi: filmovi.filmovi, jokeri: jokeri.pitanja, trendovi, pocetak, dana });
+const sql = seedSql({ proizvodi: ucitani.proizvodi, datumCenovnika: ucitani.datumCenovnika, pesme: pesme.pesme, filmovi, jokeri: jokeri.pitanja, trendovi, pocetak, dana });
 
 const dir = join(koren, "supabase", "seed");
 mkdirSync(dir, { recursive: true });
@@ -65,8 +65,8 @@ console.log(
 );
 if (pesme.izbaceni.length) console.log(`Izbačeno: ${pesme.izbaceni.map((x) => `${x.naziv} (${x.razlog})`).join(", ")}`);
 console.log(`Primer (${planP[0].datum}): ${planP[0].pesme.map((p) => `${p.izvodjac} – ${p.naslov} [${p.zanr}]`).join(", ")}`);
-const planF = planFilmova(filmovi.filmovi, pocetak, dana);
-console.log(`\nKadrova za „Pogodi domaći film/seriju”: ${filmovi.filmovi.length} (dovoljno za ${Math.floor(filmovi.filmovi.length / 3)} dana bez ponavljanja)`);
+const planF = planFilmova(filmovi, pocetak, dana);
+console.log(`\nKadrova za „Pogodi domaći film/seriju”: ${filmovi.filmovi.length} (${filmovi.naslovi.length} naslova po 3 kadra: krug od 40 dana po kadru, od ${filmovi.pocetak})`);
 if (filmovi.izbaceni.length) console.log(`Izbačeno: ${filmovi.izbaceni.map((x) => `${x.naziv} (${x.razlog})`).join(", ")}`);
 console.log(`Primer (${planF[0].datum}): ${planF[0].filmovi.map((f) => f.naslov).join(", ")}`);
 const jokeriUPeriodu = jokeri.pitanja.filter((j) => j.datum >= pocetak && j.datum <= planF[planF.length - 1].datum);

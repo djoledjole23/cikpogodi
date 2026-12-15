@@ -43,7 +43,7 @@ export async function napraviLokalnuBazu(): Promise<Db> {
   const proizvodi = ucitajProizvode(podaci("products.json"), sopstveneSlike());
   const trendovi = ucitajTrendove(podaci("trends.json"));
   const { pesme } = ucitajPesme(podaci("songs.json"));
-  const { filmovi } = ucitajFilmove(podaci("films.json"), postojeciKadrovi());
+  const filmovi = ucitajFilmove(podaci("films.json"), postojeciKadrovi());
   const jokeri = ucitajJokere(podaci("joker.json"), postojeceSlikeJokera()).pitanja;
   await pg.exec(
     seedSql({
@@ -59,7 +59,7 @@ export async function napraviLokalnuBazu(): Promise<Db> {
   );
 
   console.log(
-    `[lokalna baza] spremna (bez seed fajla za danas, pitanja napravljena iz data/): ${proizvodi.proizvodi.length} artikala, ${pesme.length} pesama, ${filmovi.length} kadrova, ${jokeri.length} Joker pitanja, ${trendovi.pojmovi.length} pojmova za guglanje, kviz za 14 dana od ${danas}`,
+    `[lokalna baza] spremna (bez seed fajla za danas, pitanja napravljena iz data/): ${proizvodi.proizvodi.length} artikala, ${pesme.length} pesama, ${filmovi.filmovi.length} kadrova, ${jokeri.length} Joker pitanja, ${trendovi.pojmovi.length} pojmova za guglanje, kviz za 14 dana od ${danas}`,
   );
   return omotajPglite(pg);
 }

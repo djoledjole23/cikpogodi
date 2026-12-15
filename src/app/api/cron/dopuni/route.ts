@@ -62,7 +62,7 @@ export async function GET(request: NextRequest) {
     proizvodi: proizvodi.proizvodi,
     datumCenovnika: proizvodi.datumCenovnika,
     pesme: pesme.pesme,
-    filmovi: filmovi.filmovi,
+    filmovi,
     jokeri: jokeri.pitanja,
     trendovi: ucitajTrendove(json("trends.json")),
     pocetak,

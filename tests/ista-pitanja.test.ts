@@ -32,7 +32,7 @@ function ulaz() {
     proizvodi: proizvodi.proizvodi,
     datumCenovnika: proizvodi.datumCenovnika,
     pesme: ucitajPesme(json("songs.json")).pesme,
-    filmovi: ucitajFilmove(json("films.json"), postojeciKadrovi(koren)).filmovi,
+    filmovi: ucitajFilmove(json("films.json"), postojeciKadrovi(koren)),
     jokeri: ucitajJokere(json("joker.json"), postojeceSlikeJokera(koren)).pitanja,
     trendovi: ucitajTrendove(json("trends.json")),
     pocetak: POCETAK,
@@ -100,7 +100,7 @@ describe("pravljenje pitanja", () => {
       return {
         pesme: planPesama(u.pesme, pocetak, dana).find((x) => x.datum === dan)!.pesme.map((p) => p.deezerId),
         cene: planCena(u.proizvodi, pocetak, dana).find((x) => x.datum === dan)!.artikli.map((a) => a.barkod),
-        filmovi: planFilmova(u.filmovi, pocetak, dana).find((x) => x.datum === dan)!.filmovi.map((f) => f.slika),
+        filmovi: planFilmova(u.filmovi!, pocetak, dana).find((x) => x.datum === dan)!.filmovi.map((f) => f.slika),
         gugla: planGugla(u.trendovi, pocetak, dana).find((x) => x.datum === dan)!.dueli.map((d) => `${d.a}|${d.b}`),
       };
     };
@@ -125,7 +125,7 @@ describe("pravljenje pitanja", () => {
     const drugacije = ulaz();
     drugacije.proizvodi = [...drugacije.proizvodi].reverse().map((p) => ({ ...p, cena: p.cena + 100 }));
     drugacije.pesme = [...drugacije.pesme].reverse();
-    drugacije.filmovi = [...drugacije.filmovi].reverse();
+    drugacije.filmovi = { ...drugacije.filmovi, naslovi: [...drugacije.filmovi.naslovi].reverse() };
     await pg.exec(seedSql(drugacije));
     await pg.exec(seedSql({ ...ulaz(), pocetak: "2026-11-11", dana: 10 })); // drugi početak, preklapa se sa današnjim danom
     expect((await stavke()).rows).toEqual(pre);

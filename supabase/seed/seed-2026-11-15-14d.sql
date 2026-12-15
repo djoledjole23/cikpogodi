@@ -2915,551 +2915,1643 @@ insert into public.daily_quiz_items (quiz_date, segment, position, trend_pair_id
   on conflict (quiz_date, segment, position) do nothing;
 
 -- Filmovi i serije (films.json) i njihovi kadrovi.
-insert into public.films (title, aliases) values ('Apsolutnih sto', array['Apsolutnih 100']::text[])
+insert into public.films (title, aliases) values ('Otac na službenom putu', '{}'::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/d9743ac1239e02.webp' from public.films where title = 'Apsolutnih sto'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/51bf28ba874391.webp' from public.films where title = 'Otac na službenom putu'
   on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Balkanski špijun', '{}'::text[])
+insert into public.films (title, aliases) values ('Otac na službenom putu', '{}'::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/266f47b4bf4330.webp' from public.films where title = 'Balkanski špijun'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/56b03651bf70bd.webp' from public.films where title = 'Otac na službenom putu'
   on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Greh njene majke', '{}'::text[])
+insert into public.films (title, aliases) values ('Otac na službenom putu', '{}'::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/98c04ce7ffd86f.webp' from public.films where title = 'Greh njene majke'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/e8ec8776329a42.webp' from public.films where title = 'Otac na službenom putu'
   on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Ivkova slava', '{}'::text[])
+insert into public.films (title, aliases) values ('Svećenikova djeca', array['Svestenikova deca']::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/64db2b1fcfaceb.webp' from public.films where title = 'Ivkova slava'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/8ef7fc626ddf26.webp' from public.films where title = 'Svećenikova djeca'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Svećenikova djeca', array['Svestenikova deca']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/bbb574ccb01c77.webp' from public.films where title = 'Svećenikova djeca'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Svećenikova djeca', array['Svestenikova deca']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/b99277b8db143e.webp' from public.films where title = 'Svećenikova djeca'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Podzemlje', array['Underground']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/691ff734bf4632.webp' from public.films where title = 'Podzemlje'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Podzemlje', array['Underground']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/ef37afc496d23f.webp' from public.films where title = 'Podzemlje'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Podzemlje', array['Underground']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/e31404aa1874da.webp' from public.films where title = 'Podzemlje'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Kakav deda takav unuk', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/734fe6f1149b1a.webp' from public.films where title = 'Kakav deda takav unuk'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Kakav deda takav unuk', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/cbfa348ac064c0.webp' from public.films where title = 'Kakav deda takav unuk'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Kakav deda takav unuk', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/33f0f96bd7d8ac.webp' from public.films where title = 'Kakav deda takav unuk'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Lud, zbunjen, normalan', array['LZN']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/9aad0d72c72fe7.webp' from public.films where title = 'Lud, zbunjen, normalan'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Lud, zbunjen, normalan', array['LZN']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/31b749e67ccd16.webp' from public.films where title = 'Lud, zbunjen, normalan'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Lud, zbunjen, normalan', array['LZN']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/a3696e38e51d2b.webp' from public.films where title = 'Lud, zbunjen, normalan'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Dom za vešanje', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/2df09da0d641b0.webp' from public.films where title = 'Dom za vešanje'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Dom za vešanje', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/215135821e47d1.webp' from public.films where title = 'Dom za vešanje'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Dom za vešanje', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/7a8e2e65f460a2.webp' from public.films where title = 'Dom za vešanje'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Sjećaš li se, Dolly Bell?', array['Sećaš li se Doli Bel', 'Dolly Bell', 'Doli Bel']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/d2517f641c0e35.webp' from public.films where title = 'Sjećaš li se, Dolly Bell?'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Sjećaš li se, Dolly Bell?', array['Sećaš li se Doli Bel', 'Dolly Bell', 'Doli Bel']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/a14a6669c528e7.webp' from public.films where title = 'Sjećaš li se, Dolly Bell?'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Sjećaš li se, Dolly Bell?', array['Sećaš li se Doli Bel', 'Dolly Bell', 'Doli Bel']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/824975ebabc7de.webp' from public.films where title = 'Sjećaš li se, Dolly Bell?'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Karaula', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/f8d166f9b60186.webp' from public.films where title = 'Karaula'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Karaula', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/f5513fbc339606.webp' from public.films where title = 'Karaula'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Karaula', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/fa56ce1f34505b.webp' from public.films where title = 'Karaula'
   on conflict (image_url) do nothing;
 insert into public.films (title, aliases) values ('Južni vetar', '{}'::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/b54ac478dd9f9e.webp' from public.films where title = 'Južni vetar'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/45dce6a981d9f6.webp' from public.films where title = 'Južni vetar'
   on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Kad porastem biću Kengur', array['Kengur']::text[])
+insert into public.films (title, aliases) values ('Južni vetar', '{}'::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/2342208e45e0d5.webp' from public.films where title = 'Kad porastem biću Kengur'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/ed4f6739686548.webp' from public.films where title = 'Južni vetar'
   on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Ko to tamo peva', '{}'::text[])
+insert into public.films (title, aliases) values ('Južni vetar', '{}'::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/dfd186e39dc288.webp' from public.films where title = 'Ko to tamo peva'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Lajanje na zvezde', '{}'::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/910755bdb2d3ed.webp' from public.films where title = 'Lajanje na zvezde'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Lepa sela lepo gore', array['Lepa sela']::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/27aca52c471053.webp' from public.films where title = 'Lepa sela lepo gore'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Mali Budo', '{}'::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/8d3472b446bb96.webp' from public.films where title = 'Mali Budo'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Maratonci trče počasni krug', array['Maratonci']::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/26fcfdf6ce0b4e.webp' from public.films where title = 'Maratonci trče počasni krug'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Montevideo, Bog te video!', array['Montevideo']::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/c9bf06d591b178.webp' from public.films where title = 'Montevideo, Bog te video!'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Mrtav ''ladan', array['Mrtav hladan']::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/8cbcf42b3b8c7c.webp' from public.films where title = 'Mrtav ''ladan'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Munje!', '{}'::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/b78562811e4dfd.webp' from public.films where title = 'Munje!'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Nedelja', '{}'::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/3a05c0c3d6723a.webp' from public.films where title = 'Nedelja'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Nož', '{}'::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/0f95a920c25413.webp' from public.films where title = 'Nož'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Parada', '{}'::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/5d7b9193da21b5.webp' from public.films where title = 'Parada'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Ranjeni orao', '{}'::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/051f731cbbfa6a.webp' from public.films where title = 'Ranjeni orao'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Sedam i po', array['7 i po']::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/51593cb69f6231.webp' from public.films where title = 'Sedam i po'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Senke nad Balkanom', '{}'::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/99e6fa37dacc76.webp' from public.films where title = 'Senke nad Balkanom'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Svadba', '{}'::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/3f44ee5376ac8f.webp' from public.films where title = 'Svadba'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Tesna koža', '{}'::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/3888635e9b8672.webp' from public.films where title = 'Tesna koža'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Toma', '{}'::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/35d341e7bddb04.webp' from public.films where title = 'Toma'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/0212620cf0fcd4.webp' from public.films where title = 'Južni vetar'
   on conflict (image_url) do nothing;
 insert into public.films (title, aliases) values ('Ubice mog oca', array['Ubice moga oca']::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/ce43a77331335f.webp' from public.films where title = 'Ubice mog oca'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/32c67373ee5449.webp' from public.films where title = 'Ubice mog oca'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Ubice mog oca', array['Ubice moga oca']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/12000db364e057.webp' from public.films where title = 'Ubice mog oca'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Ubice mog oca', array['Ubice moga oca']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/7d8bb2330cf2b8.webp' from public.films where title = 'Ubice mog oca'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Lepa sela lepo gore', array['Lepa sela']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/1a3c69633014f2.webp' from public.films where title = 'Lepa sela lepo gore'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Lepa sela lepo gore', array['Lepa sela']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/d31d2d1ddb8f8a.webp' from public.films where title = 'Lepa sela lepo gore'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Lepa sela lepo gore', array['Lepa sela']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/0244b30947fe61.webp' from public.films where title = 'Lepa sela lepo gore'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Mrtav ''ladan', array['Mrtav hladan']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/be3e80a5c1d772.webp' from public.films where title = 'Mrtav ''ladan'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Mrtav ''ladan', array['Mrtav hladan']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/18a2d1003fa604.webp' from public.films where title = 'Mrtav ''ladan'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Mrtav ''ladan', array['Mrtav hladan']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/8e50d64b04a0a2.webp' from public.films where title = 'Mrtav ''ladan'
   on conflict (image_url) do nothing;
 insert into public.films (title, aliases) values ('Valter brani Sarajevo', array['Valter']::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/aea6ef7f9e918e.webp' from public.films where title = 'Valter brani Sarajevo'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/03cf41566803dd.webp' from public.films where title = 'Valter brani Sarajevo'
   on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Varljivo leto ''68', array['Varljivo leto']::text[])
+insert into public.films (title, aliases) values ('Valter brani Sarajevo', array['Valter']::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/69d278902e4c57.webp' from public.films where title = 'Varljivo leto ''68'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/276df2c48b9308.webp' from public.films where title = 'Valter brani Sarajevo'
   on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Zlatni dečko', '{}'::text[])
+insert into public.films (title, aliases) values ('Valter brani Sarajevo', array['Valter']::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/e21b6c218911f0.webp' from public.films where title = 'Zlatni dečko'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/07d77cf16b79b8.webp' from public.films where title = 'Valter brani Sarajevo'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Tesna koža', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/a28c4a14a265e9.webp' from public.films where title = 'Tesna koža'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Tesna koža', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/ec657190b67c73.webp' from public.films where title = 'Tesna koža'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Tesna koža', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/8279d7637d7d51.webp' from public.films where title = 'Tesna koža'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Nedelja', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/8eee6129c839e0.webp' from public.films where title = 'Nedelja'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Nedelja', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/51d67bd36ba989.webp' from public.films where title = 'Nedelja'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Nedelja', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/766bc89cdde0f8.webp' from public.films where title = 'Nedelja'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Kad porastem biću Kengur', array['Kengur']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/724febe77f58e8.webp' from public.films where title = 'Kad porastem biću Kengur'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Kad porastem biću Kengur', array['Kengur']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/10cea1bc585ece.webp' from public.films where title = 'Kad porastem biću Kengur'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Kad porastem biću Kengur', array['Kengur']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/3bebd7c4b3bc56.webp' from public.films where title = 'Kad porastem biću Kengur'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Montevideo, Bog te video!', array['Montevideo']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/956e14c4a49dc2.webp' from public.films where title = 'Montevideo, Bog te video!'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Montevideo, Bog te video!', array['Montevideo']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/30503d9b9dc9cf.webp' from public.films where title = 'Montevideo, Bog te video!'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Montevideo, Bog te video!', array['Montevideo']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/d89bd97cec1ba4.webp' from public.films where title = 'Montevideo, Bog te video!'
   on conflict (image_url) do nothing;
 insert into public.films (title, aliases) values ('Zona Zamfirova', array['Zona']::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/0b6135f7ced4ae.webp' from public.films where title = 'Zona Zamfirova'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/4cbdc9b92ec59d.webp' from public.films where title = 'Zona Zamfirova'
   on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Bure baruta', '{}'::text[])
+insert into public.films (title, aliases) values ('Zona Zamfirova', array['Zona']::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/74b285817c422d.webp' from public.films where title = 'Bure baruta'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/44b26eaa599d89.webp' from public.films where title = 'Zona Zamfirova'
   on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Crna mačka, beli mačor', array['Crna macka beli macor', 'Crna mačka beli mačor']::text[])
+insert into public.films (title, aliases) values ('Zona Zamfirova', array['Zona']::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/815ef857493258.webp' from public.films where title = 'Crna mačka, beli mačor'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/7c1b81a4805380.webp' from public.films where title = 'Zona Zamfirova'
   on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Rane', '{}'::text[])
+insert into public.films (title, aliases) values ('Balkanski špijun', '{}'::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/c99d5b262921f8.webp' from public.films where title = 'Rane'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/76dfb2a73f81d8.webp' from public.films where title = 'Balkanski špijun'
   on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Balkan ekspres', array['Balkan express']::text[])
+insert into public.films (title, aliases) values ('Balkanski špijun', '{}'::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/40758b744a158d.webp' from public.films where title = 'Balkan ekspres'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/a7d4ebcd18e000.webp' from public.films where title = 'Balkanski špijun'
   on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Davitelj protiv davitelja', '{}'::text[])
+insert into public.films (title, aliases) values ('Balkanski špijun', '{}'::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/475499fe954c78.webp' from public.films where title = 'Davitelj protiv davitelja'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/95cfa79d6130a2.webp' from public.films where title = 'Balkanski špijun'
   on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Specijalno vaspitanje', '{}'::text[])
+insert into public.films (title, aliases) values ('Vratiće se rode', '{}'::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/cf8f4eb466be71.webp' from public.films where title = 'Specijalno vaspitanje'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/cb1fb9a1cdf116.webp' from public.films where title = 'Vratiće se rode'
   on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Nacionalna klasa', array['Nacionalna klasa do 785 ccm']::text[])
+insert into public.films (title, aliases) values ('Vratiće se rode', '{}'::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/24e7f57eb62a7a.webp' from public.films where title = 'Nacionalna klasa'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/f171fcb148d673.webp' from public.films where title = 'Vratiće se rode'
   on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Sabirni centar', '{}'::text[])
+insert into public.films (title, aliases) values ('Vratiće se rode', '{}'::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/96191c6c5dfe01.webp' from public.films where title = 'Sabirni centar'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/059d3ced891c48.webp' from public.films where title = 'Vratiće se rode'
   on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Profesionalac', '{}'::text[])
+insert into public.films (title, aliases) values ('Mi nismo anđeli', '{}'::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/a0b756ac7d58a6.webp' from public.films where title = 'Profesionalac'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/9589905b643fe5.webp' from public.films where title = 'Mi nismo anđeli'
   on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Šešir profesora Koste Vujića', array['Sesir profesora Koste Vujica', 'Šešir profesora Koste Vujića']::text[])
+insert into public.films (title, aliases) values ('Mi nismo anđeli', '{}'::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/8e4827fa81a5a1.webp' from public.films where title = 'Šešir profesora Koste Vujića'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/54da509a4b23c9.webp' from public.films where title = 'Mi nismo anđeli'
   on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Mi nismo anđeli', array['Mi nismo andjeli']::text[])
+insert into public.films (title, aliases) values ('Mi nismo anđeli', '{}'::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/cb0e6b8b55a0c5.webp' from public.films where title = 'Mi nismo anđeli'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/4c9aed038cb283.webp' from public.films where title = 'Mi nismo anđeli'
   on conflict (image_url) do nothing;
 insert into public.films (title, aliases) values ('Klopka', '{}'::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/fb36900e61d6aa.webp' from public.films where title = 'Klopka'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/3a16ff948ee8d3.webp' from public.films where title = 'Klopka'
   on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Šišanje', array['Sisanje']::text[])
+insert into public.films (title, aliases) values ('Klopka', '{}'::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/bb91d77d17150f.webp' from public.films where title = 'Šišanje'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/f36e0118dbf74e.webp' from public.films where title = 'Klopka'
   on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Pljačka Trećeg rajha', array['Pljacka Treceg rajha']::text[])
+insert into public.films (title, aliases) values ('Klopka', '{}'::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/7b5ddf833ead4f.webp' from public.films where title = 'Pljačka Trećeg rajha'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Bićemo prvaci sveta', array['Bicemo prvaci sveta']::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/6608c3c93a6f88.webp' from public.films where title = 'Bićemo prvaci sveta'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Rat uživo', array['Rat uzivo']::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/92105c1d5bec10.webp' from public.films where title = 'Rat uživo'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Tri karte za Holivud', array['Tri karte za Hollywood', '3 karte za Holivud']::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/1e435737ce5c41.webp' from public.films where title = 'Tri karte za Holivud'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Tito i ja', '{}'::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/af6ba14c599ee1.webp' from public.films where title = 'Tito i ja'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Hajde da se volimo', '{}'::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/94d73fc8280f41.webp' from public.films where title = 'Hajde da se volimo'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/2ba335185e0d4c.webp' from public.films where title = 'Klopka'
   on conflict (image_url) do nothing;
 insert into public.films (title, aliases) values ('Bitka na Neretvi', '{}'::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/1b462c40f445da.webp' from public.films where title = 'Bitka na Neretvi'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/c393129c742a40.webp' from public.films where title = 'Bitka na Neretvi'
   on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Sutjeska', '{}'::text[])
+insert into public.films (title, aliases) values ('Bitka na Neretvi', '{}'::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/3c79020045efac.webp' from public.films where title = 'Sutjeska'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/2f1a55d1dd98be.webp' from public.films where title = 'Bitka na Neretvi'
   on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Do koske', '{}'::text[])
+insert into public.films (title, aliases) values ('Bitka na Neretvi', '{}'::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/611f72c23394d1.webp' from public.films where title = 'Do koske'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/38734e3418fe06.webp' from public.films where title = 'Bitka na Neretvi'
   on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Šejtanov ratnik', array['Sejtanov ratnik']::text[])
+insert into public.films (title, aliases) values ('Jutro će promeniti sve', '{}'::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/a27705799c0360.webp' from public.films where title = 'Šejtanov ratnik'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/025b4d3384fd69.webp' from public.films where title = 'Jutro će promeniti sve'
   on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Nebeska udica', '{}'::text[])
+insert into public.films (title, aliases) values ('Jutro će promeniti sve', '{}'::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/49c857d84cf8c5.webp' from public.films where title = 'Nebeska udica'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/2b1c765477b78b.webp' from public.films where title = 'Jutro će promeniti sve'
   on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Optimisti', '{}'::text[])
+insert into public.films (title, aliases) values ('Jutro će promeniti sve', '{}'::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/2af1981e962872.webp' from public.films where title = 'Optimisti'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/65b27c743195b6.webp' from public.films where title = 'Jutro će promeniti sve'
   on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Sivi kamion crvene boje', '{}'::text[])
+insert into public.films (title, aliases) values ('Profesionalac', '{}'::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/caa7dafe578391.webp' from public.films where title = 'Sivi kamion crvene boje'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/d70446c81ff5d5.webp' from public.films where title = 'Profesionalac'
   on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Kordon', '{}'::text[])
+insert into public.films (title, aliases) values ('Profesionalac', '{}'::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/993e6e8ad2a766.webp' from public.films where title = 'Kordon'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/d3136e058e46d1.webp' from public.films where title = 'Profesionalac'
   on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Crni bombarder', '{}'::text[])
+insert into public.films (title, aliases) values ('Profesionalac', '{}'::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/20afe8e5697f5e.webp' from public.films where title = 'Crni bombarder'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Dara iz Jasenovca', array['Dara']::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/85cededd2ae9e6.webp' from public.films where title = 'Dara iz Jasenovca'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Klip', '{}'::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/768356be9926e8.webp' from public.films where title = 'Klip'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Žikina dinastija', array['Zikina dinastija']::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/7caff866e1531a.webp' from public.films where title = 'Žikina dinastija'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Kako je propao rokenrol', array['Kako je propao rock and roll', 'Kako je propao rokenrol']::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/ee4e6dfb5ae293.webp' from public.films where title = 'Kako je propao rokenrol'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Policajac sa Petlovog brda', '{}'::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/7f0916c186db67.webp' from public.films where title = 'Policajac sa Petlovog brda'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Kamiondžije', array['Kamiondzije']::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/590ef52fc7ce0e.webp' from public.films where title = 'Kamiondžije'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Vruć vetar', array['Vruc vetar']::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/e0c2b74e66b4fb.webp' from public.films where title = 'Vruć vetar'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Pozorište u kući', array['Pozoriste u kuci']::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/90491ad532233f.webp' from public.films where title = 'Pozorište u kući'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Grlom u jagode', '{}'::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/0f55d2c18c9621.webp' from public.films where title = 'Grlom u jagode'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Bolji život', array['Bolji zivot']::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/5c0d43bd1d2c40.webp' from public.films where title = 'Bolji život'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Srećni ljudi', array['Srecni ljudi']::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/f43da492ce7348.webp' from public.films where title = 'Srećni ljudi'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Porodično blago', array['Porodicno blago']::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/60e879f7cad016.webp' from public.films where title = 'Porodično blago'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Otpisani', '{}'::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/b8f13353e4e2da.webp' from public.films where title = 'Otpisani'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Bela lađa', array['Bela ladja']::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/85f3f207a3824e.webp' from public.films where title = 'Bela lađa'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Ljubav, navika, panika', array['Ljubav navika panika']::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/65012fcfbb7afe.webp' from public.films where title = 'Ljubav, navika, panika'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Selo gori, a baba se češlja', array['Selo gori a baba se češlja', 'Selo gori a baba se ceslja', 'Selo gori']::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/6f82de1bc35654.webp' from public.films where title = 'Selo gori, a baba se češlja'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Vratiće se rode', array['Vratice se rode']::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/9afa3a43af7b67.webp' from public.films where title = 'Vratiće se rode'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Sinđelići', array['Sindjelici']::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/e02acc8c48dad1.webp' from public.films where title = 'Sinđelići'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Žigosani u reketu', array['Zigosani u reketu']::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/f036f1bb7a3ecb.webp' from public.films where title = 'Žigosani u reketu'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Jagodići', array['Jagodici']::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/6292e6931ffa64.webp' from public.films where title = 'Jagodići'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Moj rođak sa sela', array['Moj rodjak sa sela']::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/eed1aeb8fcddfb.webp' from public.films where title = 'Moj rođak sa sela'
-  on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Folk', '{}'::text[])
-  on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/a79d33664812e8.webp' from public.films where title = 'Folk'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/0f85b4bbb0e7e8.webp' from public.films where title = 'Profesionalac'
   on conflict (image_url) do nothing;
 insert into public.films (title, aliases) values ('Klan', '{}'::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/d6ed304bf63361.webp' from public.films where title = 'Klan'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/fd93fdd0aa6524.webp' from public.films where title = 'Klan'
   on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Igra sudbine', '{}'::text[])
+insert into public.films (title, aliases) values ('Klan', '{}'::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/123f51054e1241.webp' from public.films where title = 'Igra sudbine'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/22e0c083e93839.webp' from public.films where title = 'Klan'
   on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Državni službenik', array['Drzavni sluzbenik']::text[])
+insert into public.films (title, aliases) values ('Klan', '{}'::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/a5ad4f1ef525b8.webp' from public.films where title = 'Državni službenik'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/cf3e66551d45db.webp' from public.films where title = 'Klan'
   on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Besa', '{}'::text[])
+insert into public.films (title, aliases) values ('Srećni ljudi', '{}'::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/87b39c6b1298a0.webp' from public.films where title = 'Besa'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/5e5ffd8c0d2a14.webp' from public.films where title = 'Srećni ljudi'
   on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Miris kiše na Balkanu', array['Miris kise na Balkanu']::text[])
+insert into public.films (title, aliases) values ('Srećni ljudi', '{}'::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/b6d5176dccb6d2.webp' from public.films where title = 'Miris kiše na Balkanu'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/00f8bcb6a7dd87.webp' from public.films where title = 'Srećni ljudi'
   on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Andrija i Anđelka', array['Andrija i Andjelka']::text[])
+insert into public.films (title, aliases) values ('Srećni ljudi', '{}'::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/cc67547c38c055.webp' from public.films where title = 'Andrija i Anđelka'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/26889b5298310e.webp' from public.films where title = 'Srećni ljudi'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Žikina dinastija', array['Žikina dinastija 2']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/52c25bccf989fd.webp' from public.films where title = 'Žikina dinastija'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Žikina dinastija', array['Žikina dinastija 2']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/880bbcdffea0e0.webp' from public.films where title = 'Žikina dinastija'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Žikina dinastija', array['Žikina dinastija 2']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/300b38a62139d9.webp' from public.films where title = 'Žikina dinastija'
   on conflict (image_url) do nothing;
 insert into public.films (title, aliases) values ('Vojna akademija', '{}'::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/0bad9e59555c34.webp' from public.films where title = 'Vojna akademija'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/28376aedafb8ea.webp' from public.films where title = 'Vojna akademija'
   on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Nečista krv: Greh predaka', array['Nečista krv', 'Necista krv', 'Necista krv Greh predaka']::text[])
+insert into public.films (title, aliases) values ('Vojna akademija', '{}'::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/a127d46f4324bc.webp' from public.films where title = 'Nečista krv: Greh predaka'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/204882bb126547.webp' from public.films where title = 'Vojna akademija'
   on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Jutro će promeniti sve', array['Jutro ce promeniti sve']::text[])
+insert into public.films (title, aliases) values ('Vojna akademija', '{}'::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
-insert into public.film_stills (film_id, image_url) select id, '/kadrovi/9e2d03e0873135.webp' from public.films where title = 'Jutro će promeniti sve'
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/f6d88af31d2486.webp' from public.films where title = 'Vojna akademija'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Selo gori, a baba se češlja', array['Selo gori']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/516808909fe1d5.webp' from public.films where title = 'Selo gori, a baba se češlja'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Selo gori, a baba se češlja', array['Selo gori']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/0d8417f536319c.webp' from public.films where title = 'Selo gori, a baba se češlja'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Selo gori, a baba se češlja', array['Selo gori']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/3adad61f6e9039.webp' from public.films where title = 'Selo gori, a baba se češlja'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Besa', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/756baadee52554.webp' from public.films where title = 'Besa'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Besa', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/92d9374ed83245.webp' from public.films where title = 'Besa'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Besa', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/7df630ba2f3cc5.webp' from public.films where title = 'Besa'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Bolji život', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/31f745f58d235b.webp' from public.films where title = 'Bolji život'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Bolji život', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/4e4df495c35133.webp' from public.films where title = 'Bolji život'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Bolji život', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/0e75c605467162.webp' from public.films where title = 'Bolji život'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Nacionalna klasa', array['Nacionalna klasa do 785 ccm']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/fc95b7e89cc40c.webp' from public.films where title = 'Nacionalna klasa'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Nacionalna klasa', array['Nacionalna klasa do 785 ccm']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/7134b501cdd808.webp' from public.films where title = 'Nacionalna klasa'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Nacionalna klasa', array['Nacionalna klasa do 785 ccm']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/8973049df2b028.webp' from public.films where title = 'Nacionalna klasa'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Bela lađa', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/42465f83f48021.webp' from public.films where title = 'Bela lađa'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Bela lađa', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/de6eb582d29f77.webp' from public.films where title = 'Bela lađa'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Bela lađa', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/f4b987102acc34.webp' from public.films where title = 'Bela lađa'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Ko to tamo peva', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/70365e66d14c49.webp' from public.films where title = 'Ko to tamo peva'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Ko to tamo peva', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/498f9ece4f55b1.webp' from public.films where title = 'Ko to tamo peva'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Ko to tamo peva', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/26a2efef75d5a6.webp' from public.films where title = 'Ko to tamo peva'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Maratonci trče počasni krug', array['Maratonci']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/241bf362fbfdb9.webp' from public.films where title = 'Maratonci trče počasni krug'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Maratonci trče počasni krug', array['Maratonci']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/337f86c2c2bf86.webp' from public.films where title = 'Maratonci trče počasni krug'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Maratonci trče počasni krug', array['Maratonci']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/00be74dcad3495.webp' from public.films where title = 'Maratonci trče počasni krug'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Senke nad Balkanom', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/06dabf3c9946fb.webp' from public.films where title = 'Senke nad Balkanom'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Senke nad Balkanom', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/b1c24ffa8101db.webp' from public.films where title = 'Senke nad Balkanom'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Senke nad Balkanom', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/60f0655d2e049a.webp' from public.films where title = 'Senke nad Balkanom'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Toma', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/b3409ece807c64.webp' from public.films where title = 'Toma'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Toma', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/07a243e6371dfe.webp' from public.films where title = 'Toma'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Toma', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/4ba6235fbd039e.webp' from public.films where title = 'Toma'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Varljivo leto ''68', array['Varljivo leto']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/bc0b09b2457059.webp' from public.films where title = 'Varljivo leto ''68'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Varljivo leto ''68', array['Varljivo leto']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/e4d83500ea1c25.webp' from public.films where title = 'Varljivo leto ''68'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Varljivo leto ''68', array['Varljivo leto']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/a27bf88b75f0bf.webp' from public.films where title = 'Varljivo leto ''68'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Svadba', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/3307097d3349fa.webp' from public.films where title = 'Svadba'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Svadba', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/eba0bc133e1366.webp' from public.films where title = 'Svadba'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Svadba', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/1ca9f519cd748a.webp' from public.films where title = 'Svadba'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Ničija zemlja', array['No Man''s Land']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/bc6326a050b2eb.webp' from public.films where title = 'Ničija zemlja'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Ničija zemlja', array['No Man''s Land']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/f7794f7080cfea.webp' from public.films where title = 'Ničija zemlja'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Ničija zemlja', array['No Man''s Land']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/56c44e1c6bc568.webp' from public.films where title = 'Ničija zemlja'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Crno-bijeli svijet', array['Crno beli svet']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/b20ad7cdd78103.webp' from public.films where title = 'Crno-bijeli svijet'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Crno-bijeli svijet', array['Crno beli svet']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/dfaacf8d9239ad.webp' from public.films where title = 'Crno-bijeli svijet'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Crno-bijeli svijet', array['Crno beli svet']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/55c663d845ed7e.webp' from public.films where title = 'Crno-bijeli svijet'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Mi nismo anđeli 2', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/6df1d5b28b93f9.webp' from public.films where title = 'Mi nismo anđeli 2'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Mi nismo anđeli 2', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/08f898c2f7db75.webp' from public.films where title = 'Mi nismo anđeli 2'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Mi nismo anđeli 2', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/23aa7d4dc3ff71.webp' from public.films where title = 'Mi nismo anđeli 2'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Boj na Kosovu', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/0389947b61e44f.webp' from public.films where title = 'Boj na Kosovu'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Boj na Kosovu', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/60d510472ac0e4.webp' from public.films where title = 'Boj na Kosovu'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Boj na Kosovu', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/460a1ab17b43f6.webp' from public.films where title = 'Boj na Kosovu'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Quo vadis, Aida?', array['Kvo vadis Aida']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/51037843ca6af1.webp' from public.films where title = 'Quo vadis, Aida?'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Quo vadis, Aida?', array['Kvo vadis Aida']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/cc0edd5e2b839f.webp' from public.films where title = 'Quo vadis, Aida?'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Quo vadis, Aida?', array['Kvo vadis Aida']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/b82c7868ac62d8.webp' from public.films where title = 'Quo vadis, Aida?'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Tajkun', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/9041d58c72c62b.webp' from public.films where title = 'Tajkun'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Tajkun', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/fae01eacd4a9c9.webp' from public.films where title = 'Tajkun'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Tajkun', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/7b0b5b2b12e852.webp' from public.films where title = 'Tajkun'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Sivi dom', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/6a3b20a82fa274.webp' from public.films where title = 'Sivi dom'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Sivi dom', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/31e525e2a8b32f.webp' from public.films where title = 'Sivi dom'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Sivi dom', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/f68ed3a40a44ef.webp' from public.films where title = 'Sivi dom'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Variola vera', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/82702a777410d7.webp' from public.films where title = 'Variola vera'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Variola vera', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/20716501bbb376.webp' from public.films where title = 'Variola vera'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Variola vera', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/3b5e4ac1913e24.webp' from public.films where title = 'Variola vera'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Ranjeni orao', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/0082216f641925.webp' from public.films where title = 'Ranjeni orao'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Ranjeni orao', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/6700b78b20fb00.webp' from public.films where title = 'Ranjeni orao'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Ranjeni orao', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/1a95d77facbb81.webp' from public.films where title = 'Ranjeni orao'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Apsolutnih sto', array['Apsolutnih 100']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/3bf597a8d92593.webp' from public.films where title = 'Apsolutnih sto'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Apsolutnih sto', array['Apsolutnih 100']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/d6abcceb0e277f.webp' from public.films where title = 'Apsolutnih sto'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Apsolutnih sto', array['Apsolutnih 100']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/ec4e7efda8e48b.webp' from public.films where title = 'Apsolutnih sto'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Šišanje', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/3b4672c14ee3a4.webp' from public.films where title = 'Šišanje'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Šišanje', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/703bb42995d3af.webp' from public.films where title = 'Šišanje'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Šišanje', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/638ac0506d2925.webp' from public.films where title = 'Šišanje'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Kamiondžije', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/62ad422fad0019.webp' from public.films where title = 'Kamiondžije'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Kamiondžije', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/3a4e327f392aeb.webp' from public.films where title = 'Kamiondžije'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Kamiondžije', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/7321f7112ca60d.webp' from public.films where title = 'Kamiondžije'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Porodično blago', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/5f6e0e3077f8b3.webp' from public.films where title = 'Porodično blago'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Porodično blago', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/b2d7b43b77104d.webp' from public.films where title = 'Porodično blago'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Porodično blago', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/95b451318c5c4e.webp' from public.films where title = 'Porodično blago'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Tri karte za Holivud', array['Tri karte za Hollywood', '3 karte za Holivud']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/9a39c3c3482150.webp' from public.films where title = 'Tri karte za Holivud'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Tri karte za Holivud', array['Tri karte za Hollywood', '3 karte za Holivud']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/3d325f0f24413b.webp' from public.films where title = 'Tri karte za Holivud'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Tri karte za Holivud', array['Tri karte za Hollywood', '3 karte za Holivud']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/b0ec9e2e1cc328.webp' from public.films where title = 'Tri karte za Holivud'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Bure baruta', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/5c4ab5f88005b2.webp' from public.films where title = 'Bure baruta'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Bure baruta', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/a6093fc8683d0a.webp' from public.films where title = 'Bure baruta'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Bure baruta', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/0c68417db00ef3.webp' from public.films where title = 'Bure baruta'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Kako je propao rokenrol', array['Kako je propao rock and roll']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/e1b1ba1411ccec.webp' from public.films where title = 'Kako je propao rokenrol'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Kako je propao rokenrol', array['Kako je propao rock and roll']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/62b9a277a138df.webp' from public.films where title = 'Kako je propao rokenrol'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Kako je propao rokenrol', array['Kako je propao rock and roll']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/bc0be5828b0876.webp' from public.films where title = 'Kako je propao rokenrol'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Žigosani u reketu', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/25a9fd41675d90.webp' from public.films where title = 'Žigosani u reketu'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Žigosani u reketu', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/a67e429ab487db.webp' from public.films where title = 'Žigosani u reketu'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Žigosani u reketu', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/e50301a6bd64c7.webp' from public.films where title = 'Žigosani u reketu'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Sinđelići', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/63e7e63e8168b2.webp' from public.films where title = 'Sinđelići'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Sinđelići', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/6ece4a34e8ebd6.webp' from public.films where title = 'Sinđelići'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Sinđelići', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/06c4637e6c83f2.webp' from public.films where title = 'Sinđelići'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Otpisani', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/6b3225d97d333e.webp' from public.films where title = 'Otpisani'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Otpisani', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/57af11aaabde97.webp' from public.films where title = 'Otpisani'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Otpisani', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/b12072c7276c46.webp' from public.films where title = 'Otpisani'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Igra sudbine', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/2d59b9efb9e997.webp' from public.films where title = 'Igra sudbine'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Igra sudbine', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/c35053e69b86b9.webp' from public.films where title = 'Igra sudbine'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Igra sudbine', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/767433b8de63fa.webp' from public.films where title = 'Igra sudbine'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Tito i ja', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/27d04e1f4f8d7e.webp' from public.films where title = 'Tito i ja'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Tito i ja', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/813aa65445d127.webp' from public.films where title = 'Tito i ja'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Tito i ja', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/5e3caf7a7e2de5.webp' from public.films where title = 'Tito i ja'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Moj rođak sa sela', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/a83b20f8f33d9e.webp' from public.films where title = 'Moj rođak sa sela'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Moj rođak sa sela', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/47f06c6e318e0c.webp' from public.films where title = 'Moj rođak sa sela'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Moj rođak sa sela', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/e8e6ad9f0b624c.webp' from public.films where title = 'Moj rođak sa sela'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Crna mačka, beli mačor', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/ab5966fe12c417.webp' from public.films where title = 'Crna mačka, beli mačor'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Crna mačka, beli mačor', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/f40f29286f0281.webp' from public.films where title = 'Crna mačka, beli mačor'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Crna mačka, beli mačor', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/49fc82306c87d7.webp' from public.films where title = 'Crna mačka, beli mačor'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Sabirni centar', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/3c0a232711b194.webp' from public.films where title = 'Sabirni centar'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Sabirni centar', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/9cf8e11d1e07a9.webp' from public.films where title = 'Sabirni centar'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Sabirni centar', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/94fd1e287a658b.webp' from public.films where title = 'Sabirni centar'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Ljubav, navika, panika', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/29e764802c0f1a.webp' from public.films where title = 'Ljubav, navika, panika'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Ljubav, navika, panika', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/612d09be74c8e5.webp' from public.films where title = 'Ljubav, navika, panika'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Ljubav, navika, panika', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/aa90ab42fc70d3.webp' from public.films where title = 'Ljubav, navika, panika'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Pozorište u kući', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/6c24132c0de000.webp' from public.films where title = 'Pozorište u kući'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Pozorište u kući', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/786f377de0ddf7.webp' from public.films where title = 'Pozorište u kući'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Pozorište u kući', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/e37f60465409c7.webp' from public.films where title = 'Pozorište u kući'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Rane', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/c6b1adebfe596b.webp' from public.films where title = 'Rane'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Rane', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/9afb76addfc7f8.webp' from public.films where title = 'Rane'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Rane', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/b89c665734f279.webp' from public.films where title = 'Rane'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Crni bombarder', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/9b2e6fa8ea10bd.webp' from public.films where title = 'Crni bombarder'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Crni bombarder', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/659b73819a3b8f.webp' from public.films where title = 'Crni bombarder'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Crni bombarder', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/af2428ee723e96.webp' from public.films where title = 'Crni bombarder'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Specijalno vaspitanje', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/55aab8560083c2.webp' from public.films where title = 'Specijalno vaspitanje'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Specijalno vaspitanje', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/5740fce5d07146.webp' from public.films where title = 'Specijalno vaspitanje'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Specijalno vaspitanje', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/e3a31a2f56b888.webp' from public.films where title = 'Specijalno vaspitanje'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Miris kiše na Balkanu', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/543442f3adf184.webp' from public.films where title = 'Miris kiše na Balkanu'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Miris kiše na Balkanu', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/e3c7246bd5bcf7.webp' from public.films where title = 'Miris kiše na Balkanu'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Miris kiše na Balkanu', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/3401d8ae263408.webp' from public.films where title = 'Miris kiše na Balkanu'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Nebeska udica', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/0ef4b454a01548.webp' from public.films where title = 'Nebeska udica'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Nebeska udica', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/4de849bfe2b44b.webp' from public.films where title = 'Nebeska udica'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Nebeska udica', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/6f025f29278332.webp' from public.films where title = 'Nebeska udica'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Davitelj protiv davitelja', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/0c1d34ad7ea350.webp' from public.films where title = 'Davitelj protiv davitelja'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Davitelj protiv davitelja', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/83e79330d348e8.webp' from public.films where title = 'Davitelj protiv davitelja'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Davitelj protiv davitelja', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/44f542deca7055.webp' from public.films where title = 'Davitelj protiv davitelja'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Vruć vetar', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/12e8f12c04a779.webp' from public.films where title = 'Vruć vetar'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Vruć vetar', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/b1395daa5a3dd7.webp' from public.films where title = 'Vruć vetar'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Vruć vetar', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/3301f265e3cfe0.webp' from public.films where title = 'Vruć vetar'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Balkan ekspres', array['Balkan express']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/c8d1af8cd186b1.webp' from public.films where title = 'Balkan ekspres'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Balkan ekspres', array['Balkan express']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/279c5b4e22f991.webp' from public.films where title = 'Balkan ekspres'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Balkan ekspres', array['Balkan express']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/ce2abf1cb57fba.webp' from public.films where title = 'Balkan ekspres'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Sivi kamion crvene boje', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/ed6913a65496dd.webp' from public.films where title = 'Sivi kamion crvene boje'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Sivi kamion crvene boje', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/06491a7975cbf7.webp' from public.films where title = 'Sivi kamion crvene boje'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Sivi kamion crvene boje', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/6ed10d6b6502bf.webp' from public.films where title = 'Sivi kamion crvene boje'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Sutjeska', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/090be43831039e.webp' from public.films where title = 'Sutjeska'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Sutjeska', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/31315c1f707f90.webp' from public.films where title = 'Sutjeska'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Sutjeska', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/e7ebb4e32c1724.webp' from public.films where title = 'Sutjeska'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Ivkova slava', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/b437474d0f653d.webp' from public.films where title = 'Ivkova slava'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Ivkova slava', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/b931d6771fe560.webp' from public.films where title = 'Ivkova slava'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Ivkova slava', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/d31c6e1b2e1401.webp' from public.films where title = 'Ivkova slava'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Parada', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/c4445c2a890691.webp' from public.films where title = 'Parada'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Parada', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/7776ad74d7d70b.webp' from public.films where title = 'Parada'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Parada', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/f2ec59ca67c68a.webp' from public.films where title = 'Parada'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Munje', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/a637c42fac24b3.webp' from public.films where title = 'Munje'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Munje', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/cd19d367a296ea.webp' from public.films where title = 'Munje'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Munje', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/4dea4336e4a786.webp' from public.films where title = 'Munje'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Sedam i po', array['7 i po']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/45c1c938851562.webp' from public.films where title = 'Sedam i po'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Sedam i po', array['7 i po']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/c94c2dd4f1cd1c.webp' from public.films where title = 'Sedam i po'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Sedam i po', array['7 i po']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/d906a1bbc90d77.webp' from public.films where title = 'Sedam i po'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Kad budem mrtav i beo', array['Kad budem mrtav i beо']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/8744817095f6c0.webp' from public.films where title = 'Kad budem mrtav i beo'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Kad budem mrtav i beo', array['Kad budem mrtav i beо']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/c11705eba2a8ea.webp' from public.films where title = 'Kad budem mrtav i beo'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Kad budem mrtav i beo', array['Kad budem mrtav i beо']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/3b0c588eaf103f.webp' from public.films where title = 'Kad budem mrtav i beo'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Taksi bluz', array['Taxi blues']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/ce92f168555aec.webp' from public.films where title = 'Taksi bluz'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Taksi bluz', array['Taxi blues']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/ef96266b113eb4.webp' from public.films where title = 'Taksi bluz'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Taksi bluz', array['Taxi blues']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/f8f1cebf764787.webp' from public.films where title = 'Taksi bluz'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Tko pjeva zlo ne misli', array['Ko peva zlo ne misli']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/f12c06d49192a9.webp' from public.films where title = 'Tko pjeva zlo ne misli'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Tko pjeva zlo ne misli', array['Ko peva zlo ne misli']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/4349cd9106a8b3.webp' from public.films where title = 'Tko pjeva zlo ne misli'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Tko pjeva zlo ne misli', array['Ko peva zlo ne misli']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/3e4619da68b7db.webp' from public.films where title = 'Tko pjeva zlo ne misli'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Bitange i princeze', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/ae5e14d0ac4a9c.webp' from public.films where title = 'Bitange i princeze'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Bitange i princeze', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/728029b445dfce.webp' from public.films where title = 'Bitange i princeze'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Bitange i princeze', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/97981de189a376.webp' from public.films where title = 'Bitange i princeze'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Grbavica', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/cbe7f97243a3dc.webp' from public.films where title = 'Grbavica'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Grbavica', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/d1fd63ac67ce6f.webp' from public.films where title = 'Grbavica'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Grbavica', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/8cdd7d7324606e.webp' from public.films where title = 'Grbavica'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Sva ta ravnica', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/262f59ea04518f.webp' from public.films where title = 'Sva ta ravnica'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Sva ta ravnica', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/f53de5438ee685.webp' from public.films where title = 'Sva ta ravnica'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Sva ta ravnica', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/183ef4f66f71c7.webp' from public.films where title = 'Sva ta ravnica'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Ubistvo s predumišljajem', array['Ubistvo s predomišljajem', 'Ubistvo sa predumišljajem']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/1812621dace621.webp' from public.films where title = 'Ubistvo s predumišljajem'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Ubistvo s predumišljajem', array['Ubistvo s predomišljajem', 'Ubistvo sa predumišljajem']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/293a45f1413140.webp' from public.films where title = 'Ubistvo s predumišljajem'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Ubistvo s predumišljajem', array['Ubistvo s predomišljajem', 'Ubistvo sa predumišljajem']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/9c21f3eebd73b4.webp' from public.films where title = 'Ubistvo s predumišljajem'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Kako je počeo rat na mom otoku', array['Kako je poceo rat na mom ostrvu']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/aa5b5e835e97a9.webp' from public.films where title = 'Kako je počeo rat na mom otoku'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Kako je počeo rat na mom otoku', array['Kako je poceo rat na mom ostrvu']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/f19a16f7c2c1d1.webp' from public.films where title = 'Kako je počeo rat na mom otoku'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Kako je počeo rat na mom otoku', array['Kako je poceo rat na mom ostrvu']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/c9c07bff126ad3.webp' from public.films where title = 'Kako je počeo rat na mom otoku'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Više od igre', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/70acea6ccfe7b1.webp' from public.films where title = 'Više od igre'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Više od igre', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/57d33f2d75a6e6.webp' from public.films where title = 'Više od igre'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Više od igre', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/90592add07f286.webp' from public.films where title = 'Više od igre'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Kuduz', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/06007df47e10cb.webp' from public.films where title = 'Kuduz'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Kuduz', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/d0a8e30c87da7d.webp' from public.films where title = 'Kuduz'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Kuduz', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/43b3f8b7d1b000.webp' from public.films where title = 'Kuduz'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Gruntovčani', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/20e297c8699179.webp' from public.films where title = 'Gruntovčani'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Gruntovčani', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/8742cfb846ba1a.webp' from public.films where title = 'Gruntovčani'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Gruntovčani', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/12ddeb33c1001c.webp' from public.films where title = 'Gruntovčani'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Ustav Republike Hrvatske', array['Ustav']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/d5e98e7e4594bf.webp' from public.films where title = 'Ustav Republike Hrvatske'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Ustav Republike Hrvatske', array['Ustav']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/ab4f14ebb8032f.webp' from public.films where title = 'Ustav Republike Hrvatske'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Ustav Republike Hrvatske', array['Ustav']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/d47852ec816a79.webp' from public.films where title = 'Ustav Republike Hrvatske'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Kod amidže Idriza', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/e8cdb6a95235a2.webp' from public.films where title = 'Kod amidže Idriza'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Kod amidže Idriza', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/2c640fb61ef952.webp' from public.films where title = 'Kod amidže Idriza'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Kod amidže Idriza', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/8da348066ce109.webp' from public.films where title = 'Kod amidže Idriza'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Metastaze', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/84bb28baf18eeb.webp' from public.films where title = 'Metastaze'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Metastaze', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/67fc70ccb6b2a4.webp' from public.films where title = 'Metastaze'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Metastaze', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/bbd21b3f0b97f1.webp' from public.films where title = 'Metastaze'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Bal na vodi', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/f36c66df2fc436.webp' from public.films where title = 'Bal na vodi'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Bal na vodi', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/4d8f73964b3755.webp' from public.films where title = 'Bal na vodi'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Bal na vodi', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/3561257d1534fe.webp' from public.films where title = 'Bal na vodi'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Žena sa slomljenim nosom', array['Žena sa slomljenim nosem']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/bbad9e0a615209.webp' from public.films where title = 'Žena sa slomljenim nosom'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Žena sa slomljenim nosom', array['Žena sa slomljenim nosem']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/9b1273206936ae.webp' from public.films where title = 'Žena sa slomljenim nosom'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Žena sa slomljenim nosom', array['Žena sa slomljenim nosem']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/4a75cb62456c92.webp' from public.films where title = 'Žena sa slomljenim nosom'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Gori vatra', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/c7bdb63c965bc4.webp' from public.films where title = 'Gori vatra'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Gori vatra', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/73a8ed78ef55f8.webp' from public.films where title = 'Gori vatra'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Gori vatra', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/55c55570d129ff.webp' from public.films where title = 'Gori vatra'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Čuvar plaže u zimskom periodu', array['Čuvar plaže']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/dc8a54f7e27aaf.webp' from public.films where title = 'Čuvar plaže u zimskom periodu'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Čuvar plaže u zimskom periodu', array['Čuvar plaže']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/17554708f0d3bf.webp' from public.films where title = 'Čuvar plaže u zimskom periodu'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Čuvar plaže u zimskom periodu', array['Čuvar plaže']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/f71ad4e7bb32bf.webp' from public.films where title = 'Čuvar plaže u zimskom periodu'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Savršeni krug', array['Savršen krug']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/fe593b4373e686.webp' from public.films where title = 'Savršeni krug'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Savršeni krug', array['Savršen krug']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/dd53abd3526667.webp' from public.films where title = 'Savršeni krug'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Savršeni krug', array['Savršen krug']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/2567bab49ebfb1.webp' from public.films where title = 'Savršeni krug'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Majstori, majstori', array['Majstori']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/4123ac16be581f.webp' from public.films where title = 'Majstori, majstori'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Majstori, majstori', array['Majstori']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/a31528db006624.webp' from public.films where title = 'Majstori, majstori'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Majstori, majstori', array['Majstori']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/8b71f6daf3dbdb.webp' from public.films where title = 'Majstori, majstori'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Smogovci', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/778ab8a9061d94.webp' from public.films where title = 'Smogovci'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Smogovci', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/97a8ec5bb81c61.webp' from public.films where title = 'Smogovci'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Smogovci', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/9b81d33de7a9dc.webp' from public.films where title = 'Smogovci'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Velo misto', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/d94b30d55fe455.webp' from public.films where title = 'Velo misto'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Velo misto', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/fd71c22fadf988.webp' from public.films where title = 'Velo misto'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Velo misto', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/8b1a7b80b440f1.webp' from public.films where title = 'Velo misto'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Ljeto u zlatnoj dolini', array['Leto u zlatnoj dolini']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/336ce153fc21a7.webp' from public.films where title = 'Ljeto u zlatnoj dolini'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Ljeto u zlatnoj dolini', array['Leto u zlatnoj dolini']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/bc9799fe258728.webp' from public.films where title = 'Ljeto u zlatnoj dolini'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Ljeto u zlatnoj dolini', array['Leto u zlatnoj dolini']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/a287c837edf4eb.webp' from public.films where title = 'Ljeto u zlatnoj dolini'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Vlak u snijegu', array['Voz u snegu']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/abbc8a218b5d12.webp' from public.films where title = 'Vlak u snijegu'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Vlak u snijegu', array['Voz u snegu']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/877bbbc2cc7157.webp' from public.films where title = 'Vlak u snijegu'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Vlak u snijegu', array['Voz u snegu']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/b72bbf065af1e9.webp' from public.films where title = 'Vlak u snijegu'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Zlatni dečko', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/3f499c4d10ef12.webp' from public.films where title = 'Zlatni dečko'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Zlatni dečko', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/420c8e3815d3b7.webp' from public.films where title = 'Zlatni dečko'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Zlatni dečko', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/ae55a7e4b58a9a.webp' from public.films where title = 'Zlatni dečko'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Lajanje na zvezde', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/db652808e9333c.webp' from public.films where title = 'Lajanje na zvezde'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Lajanje na zvezde', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/809195336c5a8c.webp' from public.films where title = 'Lajanje na zvezde'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Lajanje na zvezde', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/d9af4b33bae7a9.webp' from public.films where title = 'Lajanje na zvezde'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Optimisti', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/e64b380b465fab.webp' from public.films where title = 'Optimisti'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Optimisti', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/6111bcde217ef1.webp' from public.films where title = 'Optimisti'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Optimisti', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/ec182da2d3b7ef.webp' from public.films where title = 'Optimisti'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Do koske', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/34b5ae1ae7613a.webp' from public.films where title = 'Do koske'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Do koske', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/c8e877e1b9b86d.webp' from public.films where title = 'Do koske'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Do koske', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/6270edf0b7ea39.webp' from public.films where title = 'Do koske'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Hajde da se volimo', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/bafe8ef9f9d0ba.webp' from public.films where title = 'Hajde da se volimo'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Hajde da se volimo', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/b76384e5652fa6.webp' from public.films where title = 'Hajde da se volimo'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Hajde da se volimo', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/68470399a8e97c.webp' from public.films where title = 'Hajde da se volimo'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Šejtanov ratnik', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/a073907b6bf025.webp' from public.films where title = 'Šejtanov ratnik'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Šejtanov ratnik', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/870aaf81d2fba6.webp' from public.films where title = 'Šejtanov ratnik'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Šejtanov ratnik', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/8070dafd2ee94a.webp' from public.films where title = 'Šejtanov ratnik'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Andrija i Anđelka', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/78e4e38cd7a762.webp' from public.films where title = 'Andrija i Anđelka'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Andrija i Anđelka', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/063038a97623eb.webp' from public.films where title = 'Andrija i Anđelka'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Andrija i Anđelka', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/dbd62c5a73b6da.webp' from public.films where title = 'Andrija i Anđelka'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Grlom u jagode', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/707f0a9b4ed6b0.webp' from public.films where title = 'Grlom u jagode'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Grlom u jagode', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/7123d2b65b02f2.webp' from public.films where title = 'Grlom u jagode'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Grlom u jagode', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/1ce18a04701f24.webp' from public.films where title = 'Grlom u jagode'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Nečista krv: Greh predaka', array['Nečista krv']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/5839e0584092a8.webp' from public.films where title = 'Nečista krv: Greh predaka'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Nečista krv: Greh predaka', array['Nečista krv']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/cf48f23379c1c6.webp' from public.films where title = 'Nečista krv: Greh predaka'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Nečista krv: Greh predaka', array['Nečista krv']::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/cbaa7981326cfe.webp' from public.films where title = 'Nečista krv: Greh predaka'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Bićemo prvaci sveta', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/67f94e5bde6005.webp' from public.films where title = 'Bićemo prvaci sveta'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Bićemo prvaci sveta', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/abae3e0d8c0cf1.webp' from public.films where title = 'Bićemo prvaci sveta'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Bićemo prvaci sveta', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/f1eb79c6d22e6f.webp' from public.films where title = 'Bićemo prvaci sveta'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Kordon', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/a9a0c14ff7b5ae.webp' from public.films where title = 'Kordon'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Kordon', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/3be6e4dee0bb04.webp' from public.films where title = 'Kordon'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Kordon', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/8d56a4448d0bcd.webp' from public.films where title = 'Kordon'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Rat uživo', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/a5da4533bbd71d.webp' from public.films where title = 'Rat uživo'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Rat uživo', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/56c913f4ebcb31.webp' from public.films where title = 'Rat uživo'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Rat uživo', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/30bc3a6bf689d3.webp' from public.films where title = 'Rat uživo'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Policajac sa Petlovog brda', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/fbf0fdea4d7cb0.webp' from public.films where title = 'Policajac sa Petlovog brda'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Policajac sa Petlovog brda', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/eaa59d98172ea2.webp' from public.films where title = 'Policajac sa Petlovog brda'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Policajac sa Petlovog brda', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/4d103852287dc0.webp' from public.films where title = 'Policajac sa Petlovog brda'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Pljačka Trećeg rajha', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/963f36d56a6e13.webp' from public.films where title = 'Pljačka Trećeg rajha'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Pljačka Trećeg rajha', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/966d1af3e1d061.webp' from public.films where title = 'Pljačka Trećeg rajha'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Pljačka Trećeg rajha', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/39e201b5b1312c.webp' from public.films where title = 'Pljačka Trećeg rajha'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Državni službenik', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/bc6f15869fda86.webp' from public.films where title = 'Državni službenik'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Državni službenik', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/44e259b381beab.webp' from public.films where title = 'Državni službenik'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Državni službenik', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/aa809039f7d14c.webp' from public.films where title = 'Državni službenik'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Mali Budo', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/0ae124fcaedd64.webp' from public.films where title = 'Mali Budo'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Mali Budo', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/7bbf15d0ec51d1.webp' from public.films where title = 'Mali Budo'
+  on conflict (image_url) do nothing;
+insert into public.films (title, aliases) values ('Mali Budo', '{}'::text[])
+  on conflict (title) do update set aliases = excluded.aliases, active = true;
+insert into public.film_stills (film_id, image_url) select id, '/kadrovi/fb9722bcfa806d.webp' from public.films where title = 'Mali Budo'
   on conflict (image_url) do nothing;
 
 -- Dnevni kviz: segment 4 (Pogodi domaći film/seriju). Dan koji već ima stavke se ne dira.
 insert into public.daily_quiz (quiz_date, status, published_at) values ('2026-11-15', 'published', now())
   on conflict (quiz_date) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-15', 4, 1, id, '{"naslov":"Kamiondžije","alias":["Kamiondzije"],"slika":"/kadrovi/590ef52fc7ce0e.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/590ef52fc7ce0e.webp'
+  select '2026-11-15', 4, 1, id, '{"naslov":"Ubice mog oca","alias":["Ubice moga oca"],"slika":"/kadrovi/7d8bb2330cf2b8.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/7d8bb2330cf2b8.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-15', 4, 2, id, '{"naslov":"Crni bombarder","alias":[],"slika":"/kadrovi/20afe8e5697f5e.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/20afe8e5697f5e.webp'
+  select '2026-11-15', 4, 2, id, '{"naslov":"Apsolutnih sto","alias":["Apsolutnih 100"],"slika":"/kadrovi/ec4e7efda8e48b.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/ec4e7efda8e48b.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-15', 4, 3, id, '{"naslov":"Varljivo leto ''68","alias":["Varljivo leto"],"slika":"/kadrovi/69d278902e4c57.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/69d278902e4c57.webp'
+  select '2026-11-15', 4, 3, id, '{"naslov":"Kuduz","alias":[],"slika":"/kadrovi/43b3f8b7d1b000.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/43b3f8b7d1b000.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz (quiz_date, status, published_at) values ('2026-11-16', 'published', now())
   on conflict (quiz_date) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-16', 4, 1, id, '{"naslov":"Vratiće se rode","alias":["Vratice se rode"],"slika":"/kadrovi/9afa3a43af7b67.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/9afa3a43af7b67.webp'
+  select '2026-11-16', 4, 1, id, '{"naslov":"Lepa sela lepo gore","alias":["Lepa sela"],"slika":"/kadrovi/0244b30947fe61.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/0244b30947fe61.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-16', 4, 2, id, '{"naslov":"Bure baruta","alias":[],"slika":"/kadrovi/74b285817c422d.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/74b285817c422d.webp'
+  select '2026-11-16', 4, 2, id, '{"naslov":"Šišanje","alias":[],"slika":"/kadrovi/638ac0506d2925.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/638ac0506d2925.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-16', 4, 3, id, '{"naslov":"Do koske","alias":[],"slika":"/kadrovi/611f72c23394d1.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/611f72c23394d1.webp'
+  select '2026-11-16', 4, 3, id, '{"naslov":"Gruntovčani","alias":[],"slika":"/kadrovi/12ddeb33c1001c.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/12ddeb33c1001c.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz (quiz_date, status, published_at) values ('2026-11-17', 'published', now())
   on conflict (quiz_date) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-17', 4, 1, id, '{"naslov":"Pljačka Trećeg rajha","alias":["Pljacka Treceg rajha"],"slika":"/kadrovi/7b5ddf833ead4f.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/7b5ddf833ead4f.webp'
+  select '2026-11-17', 4, 1, id, '{"naslov":"Mrtav ''ladan","alias":["Mrtav hladan"],"slika":"/kadrovi/8e50d64b04a0a2.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/8e50d64b04a0a2.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-17', 4, 2, id, '{"naslov":"Ubice mog oca","alias":["Ubice moga oca"],"slika":"/kadrovi/ce43a77331335f.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/ce43a77331335f.webp'
+  select '2026-11-17', 4, 2, id, '{"naslov":"Kamiondžije","alias":[],"slika":"/kadrovi/7321f7112ca60d.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/7321f7112ca60d.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-17', 4, 3, id, '{"naslov":"Šišanje","alias":["Sisanje"],"slika":"/kadrovi/bb91d77d17150f.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/bb91d77d17150f.webp'
+  select '2026-11-17', 4, 3, id, '{"naslov":"Ustav Republike Hrvatske","alias":["Ustav"],"slika":"/kadrovi/d47852ec816a79.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/d47852ec816a79.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz (quiz_date, status, published_at) values ('2026-11-18', 'published', now())
   on conflict (quiz_date) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-18', 4, 1, id, '{"naslov":"Ranjeni orao","alias":[],"slika":"/kadrovi/051f731cbbfa6a.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/051f731cbbfa6a.webp'
+  select '2026-11-18', 4, 1, id, '{"naslov":"Valter brani Sarajevo","alias":["Valter"],"slika":"/kadrovi/07d77cf16b79b8.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/07d77cf16b79b8.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-18', 4, 2, id, '{"naslov":"Kordon","alias":[],"slika":"/kadrovi/993e6e8ad2a766.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/993e6e8ad2a766.webp'
+  select '2026-11-18', 4, 2, id, '{"naslov":"Porodično blago","alias":[],"slika":"/kadrovi/95b451318c5c4e.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/95b451318c5c4e.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-18', 4, 3, id, '{"naslov":"Nedelja","alias":[],"slika":"/kadrovi/3a05c0c3d6723a.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/3a05c0c3d6723a.webp'
+  select '2026-11-18', 4, 3, id, '{"naslov":"Kod amidže Idriza","alias":[],"slika":"/kadrovi/8da348066ce109.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/8da348066ce109.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz (quiz_date, status, published_at) values ('2026-11-19', 'published', now())
   on conflict (quiz_date) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-19', 4, 1, id, '{"naslov":"Vruć vetar","alias":["Vruc vetar"],"slika":"/kadrovi/e0c2b74e66b4fb.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/e0c2b74e66b4fb.webp'
+  select '2026-11-19', 4, 1, id, '{"naslov":"Tesna koža","alias":[],"slika":"/kadrovi/8279d7637d7d51.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/8279d7637d7d51.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-19', 4, 2, id, '{"naslov":"Optimisti","alias":[],"slika":"/kadrovi/2af1981e962872.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/2af1981e962872.webp'
+  select '2026-11-19', 4, 2, id, '{"naslov":"Tri karte za Holivud","alias":["Tri karte za Hollywood","3 karte za Holivud"],"slika":"/kadrovi/b0ec9e2e1cc328.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/b0ec9e2e1cc328.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-19', 4, 3, id, '{"naslov":"Andrija i Anđelka","alias":["Andrija i Andjelka"],"slika":"/kadrovi/cc67547c38c055.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/cc67547c38c055.webp'
+  select '2026-11-19', 4, 3, id, '{"naslov":"Metastaze","alias":[],"slika":"/kadrovi/bbd21b3f0b97f1.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/bbd21b3f0b97f1.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz (quiz_date, status, published_at) values ('2026-11-20', 'published', now())
   on conflict (quiz_date) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-20', 4, 1, id, '{"naslov":"Balkanski špijun","alias":[],"slika":"/kadrovi/266f47b4bf4330.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/266f47b4bf4330.webp'
+  select '2026-11-20', 4, 1, id, '{"naslov":"Nedelja","alias":[],"slika":"/kadrovi/766bc89cdde0f8.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/766bc89cdde0f8.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-20', 4, 2, id, '{"naslov":"Kako je propao rokenrol","alias":["Kako je propao rock and roll","Kako je propao rokenrol"],"slika":"/kadrovi/ee4e6dfb5ae293.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/ee4e6dfb5ae293.webp'
+  select '2026-11-20', 4, 2, id, '{"naslov":"Bure baruta","alias":[],"slika":"/kadrovi/0c68417db00ef3.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/0c68417db00ef3.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-20', 4, 3, id, '{"naslov":"Jagodići","alias":["Jagodici"],"slika":"/kadrovi/6292e6931ffa64.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/6292e6931ffa64.webp'
+  select '2026-11-20', 4, 3, id, '{"naslov":"Bal na vodi","alias":[],"slika":"/kadrovi/3561257d1534fe.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/3561257d1534fe.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz (quiz_date, status, published_at) values ('2026-11-21', 'published', now())
   on conflict (quiz_date) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-21', 4, 1, id, '{"naslov":"Sinđelići","alias":["Sindjelici"],"slika":"/kadrovi/e02acc8c48dad1.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/e02acc8c48dad1.webp'
+  select '2026-11-21', 4, 1, id, '{"naslov":"Kad porastem biću Kengur","alias":["Kengur"],"slika":"/kadrovi/3bebd7c4b3bc56.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/3bebd7c4b3bc56.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-21', 4, 2, id, '{"naslov":"Bitka na Neretvi","alias":[],"slika":"/kadrovi/1b462c40f445da.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/1b462c40f445da.webp'
+  select '2026-11-21', 4, 2, id, '{"naslov":"Kako je propao rokenrol","alias":["Kako je propao rock and roll"],"slika":"/kadrovi/bc0be5828b0876.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/bc0be5828b0876.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-21', 4, 3, id, '{"naslov":"Sivi kamion crvene boje","alias":[],"slika":"/kadrovi/caa7dafe578391.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/caa7dafe578391.webp'
+  select '2026-11-21', 4, 3, id, '{"naslov":"Žena sa slomljenim nosom","alias":["Žena sa slomljenim nosem"],"slika":"/kadrovi/4a75cb62456c92.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/4a75cb62456c92.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz (quiz_date, status, published_at) values ('2026-11-22', 'published', now())
   on conflict (quiz_date) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-22', 4, 1, id, '{"naslov":"Tri karte za Holivud","alias":["Tri karte za Hollywood","3 karte za Holivud"],"slika":"/kadrovi/1e435737ce5c41.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/1e435737ce5c41.webp'
+  select '2026-11-22', 4, 1, id, '{"naslov":"Montevideo, Bog te video!","alias":["Montevideo"],"slika":"/kadrovi/d89bd97cec1ba4.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/d89bd97cec1ba4.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-22', 4, 2, id, '{"naslov":"Montevideo, Bog te video!","alias":["Montevideo"],"slika":"/kadrovi/c9bf06d591b178.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/c9bf06d591b178.webp'
+  select '2026-11-22', 4, 2, id, '{"naslov":"Žigosani u reketu","alias":[],"slika":"/kadrovi/e50301a6bd64c7.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/e50301a6bd64c7.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-22', 4, 3, id, '{"naslov":"Dara iz Jasenovca","alias":["Dara"],"slika":"/kadrovi/85cededd2ae9e6.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/85cededd2ae9e6.webp'
+  select '2026-11-22', 4, 3, id, '{"naslov":"Gori vatra","alias":[],"slika":"/kadrovi/55c55570d129ff.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/55c55570d129ff.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz (quiz_date, status, published_at) values ('2026-11-23', 'published', now())
   on conflict (quiz_date) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-23', 4, 1, id, '{"naslov":"Južni vetar","alias":[],"slika":"/kadrovi/b54ac478dd9f9e.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/b54ac478dd9f9e.webp'
+  select '2026-11-23', 4, 1, id, '{"naslov":"Zona Zamfirova","alias":["Zona"],"slika":"/kadrovi/7c1b81a4805380.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/7c1b81a4805380.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-23', 4, 2, id, '{"naslov":"Nebeska udica","alias":[],"slika":"/kadrovi/49c857d84cf8c5.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/49c857d84cf8c5.webp'
+  select '2026-11-23', 4, 2, id, '{"naslov":"Sinđelići","alias":[],"slika":"/kadrovi/06c4637e6c83f2.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/06c4637e6c83f2.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-23', 4, 3, id, '{"naslov":"Lajanje na zvezde","alias":[],"slika":"/kadrovi/910755bdb2d3ed.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/910755bdb2d3ed.webp'
+  select '2026-11-23', 4, 3, id, '{"naslov":"Čuvar plaže u zimskom periodu","alias":["Čuvar plaže"],"slika":"/kadrovi/f71ad4e7bb32bf.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/f71ad4e7bb32bf.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz (quiz_date, status, published_at) values ('2026-11-24', 'published', now())
   on conflict (quiz_date) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-24', 4, 1, id, '{"naslov":"Senke nad Balkanom","alias":[],"slika":"/kadrovi/99e6fa37dacc76.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/99e6fa37dacc76.webp'
+  select '2026-11-24', 4, 1, id, '{"naslov":"Balkanski špijun","alias":[],"slika":"/kadrovi/95cfa79d6130a2.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/95cfa79d6130a2.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-24', 4, 2, id, '{"naslov":"Klan","alias":[],"slika":"/kadrovi/d6ed304bf63361.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/d6ed304bf63361.webp'
+  select '2026-11-24', 4, 2, id, '{"naslov":"Otpisani","alias":[],"slika":"/kadrovi/b12072c7276c46.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/b12072c7276c46.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-24', 4, 3, id, '{"naslov":"Mali Budo","alias":[],"slika":"/kadrovi/8d3472b446bb96.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/8d3472b446bb96.webp'
+  select '2026-11-24', 4, 3, id, '{"naslov":"Savršeni krug","alias":["Savršen krug"],"slika":"/kadrovi/2567bab49ebfb1.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/2567bab49ebfb1.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz (quiz_date, status, published_at) values ('2026-11-25', 'published', now())
   on conflict (quiz_date) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-25', 4, 1, id, '{"naslov":"Crna mačka, beli mačor","alias":["Crna macka beli macor","Crna mačka beli mačor"],"slika":"/kadrovi/815ef857493258.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/815ef857493258.webp'
+  select '2026-11-25', 4, 1, id, '{"naslov":"Vratiće se rode","alias":[],"slika":"/kadrovi/059d3ced891c48.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/059d3ced891c48.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-25', 4, 2, id, '{"naslov":"Balkan ekspres","alias":["Balkan express"],"slika":"/kadrovi/40758b744a158d.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/40758b744a158d.webp'
+  select '2026-11-25', 4, 2, id, '{"naslov":"Igra sudbine","alias":[],"slika":"/kadrovi/767433b8de63fa.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/767433b8de63fa.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-25', 4, 3, id, '{"naslov":"Toma","alias":[],"slika":"/kadrovi/35d341e7bddb04.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/35d341e7bddb04.webp'
+  select '2026-11-25', 4, 3, id, '{"naslov":"Majstori, majstori","alias":["Majstori"],"slika":"/kadrovi/8b71f6daf3dbdb.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/8b71f6daf3dbdb.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz (quiz_date, status, published_at) values ('2026-11-26', 'published', now())
   on conflict (quiz_date) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-26', 4, 1, id, '{"naslov":"Folk","alias":[],"slika":"/kadrovi/a79d33664812e8.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/a79d33664812e8.webp'
+  select '2026-11-26', 4, 1, id, '{"naslov":"Mi nismo anđeli","alias":[],"slika":"/kadrovi/4c9aed038cb283.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/4c9aed038cb283.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-26', 4, 2, id, '{"naslov":"Sedam i po","alias":["7 i po"],"slika":"/kadrovi/51593cb69f6231.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/51593cb69f6231.webp'
+  select '2026-11-26', 4, 2, id, '{"naslov":"Tito i ja","alias":[],"slika":"/kadrovi/5e3caf7a7e2de5.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/5e3caf7a7e2de5.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-26', 4, 3, id, '{"naslov":"Vojna akademija","alias":[],"slika":"/kadrovi/0bad9e59555c34.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/0bad9e59555c34.webp'
+  select '2026-11-26', 4, 3, id, '{"naslov":"Smogovci","alias":[],"slika":"/kadrovi/9b81d33de7a9dc.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/9b81d33de7a9dc.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz (quiz_date, status, published_at) values ('2026-11-27', 'published', now())
   on conflict (quiz_date) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-27', 4, 1, id, '{"naslov":"Nacionalna klasa","alias":["Nacionalna klasa do 785 ccm"],"slika":"/kadrovi/24e7f57eb62a7a.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/24e7f57eb62a7a.webp'
+  select '2026-11-27', 4, 1, id, '{"naslov":"Klopka","alias":[],"slika":"/kadrovi/2ba335185e0d4c.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/2ba335185e0d4c.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-27', 4, 2, id, '{"naslov":"Otpisani","alias":[],"slika":"/kadrovi/b8f13353e4e2da.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/b8f13353e4e2da.webp'
+  select '2026-11-27', 4, 2, id, '{"naslov":"Moj rođak sa sela","alias":[],"slika":"/kadrovi/e8e6ad9f0b624c.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/e8e6ad9f0b624c.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-27', 4, 3, id, '{"naslov":"Tesna koža","alias":[],"slika":"/kadrovi/3888635e9b8672.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/3888635e9b8672.webp'
+  select '2026-11-27', 4, 3, id, '{"naslov":"Velo misto","alias":[],"slika":"/kadrovi/8b1a7b80b440f1.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/8b1a7b80b440f1.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz (quiz_date, status, published_at) values ('2026-11-28', 'published', now())
   on conflict (quiz_date) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-28', 4, 1, id, '{"naslov":"Zlatni dečko","alias":[],"slika":"/kadrovi/e21b6c218911f0.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/e21b6c218911f0.webp'
+  select '2026-11-28', 4, 1, id, '{"naslov":"Bitka na Neretvi","alias":[],"slika":"/kadrovi/38734e3418fe06.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/38734e3418fe06.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-28', 4, 2, id, '{"naslov":"Državni službenik","alias":["Drzavni sluzbenik"],"slika":"/kadrovi/a5ad4f1ef525b8.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/a5ad4f1ef525b8.webp'
+  select '2026-11-28', 4, 2, id, '{"naslov":"Crna mačka, beli mačor","alias":[],"slika":"/kadrovi/49fc82306c87d7.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/49fc82306c87d7.webp'
   on conflict (quiz_date, segment, position) do nothing;
 insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
-  select '2026-11-28', 4, 3, id, '{"naslov":"Ljubav, navika, panika","alias":["Ljubav navika panika"],"slika":"/kadrovi/65012fcfbb7afe.webp"}'::jsonb
-  from public.film_stills where image_url = '/kadrovi/65012fcfbb7afe.webp'
+  select '2026-11-28', 4, 3, id, '{"naslov":"Ljeto u zlatnoj dolini","alias":["Leto u zlatnoj dolini"],"slika":"/kadrovi/a287c837edf4eb.webp"}'::jsonb
+  from public.film_stills where image_url = '/kadrovi/a287c837edf4eb.webp'
   on conflict (quiz_date, segment, position) do nothing;
 
 -- Dnevni kviz: segment 5 (Joker pitanje). Dan koji već ima Jokera se ne dira.
