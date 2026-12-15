@@ -1,7 +1,7 @@
 import { SEGMENTI } from "@/config/quiz.config";
 import { dodajDane } from "@/lib/time";
 import { normalizuj } from "@/lib/match";
-import type { Film } from "./films";
+import { planFilmova, type DnevniPlanFilmova, type UcitaniFilmovi } from "./films";
 import type { Joker } from "./joker";
 import type { Proizvod } from "./products";
 import { ZANROVI, type Pesma, type Zanr } from "./songs";
@@ -16,7 +16,6 @@ import { ferDuel, napraviPar, type Par, type Pojam, type UcitaniTrendovi } from 
 const PO_DANU = SEGMENTI.find((s) => s.key === "cena")!.pitanja;
 const PAROVA_PO_DANU = SEGMENTI.find((s) => s.key === "gugla")!.pitanja;
 const PESAMA_PO_DANU = SEGMENTI.find((s) => s.key === "pesma")!.pitanja;
-const FILMOVA_PO_DANU = SEGMENTI.find((s) => s.key === "film")!.pitanja;
 const NAJVISE_PO_KATEGORIJI = 4;
 
 /** Mali generator slučajnih brojeva sa semenom (mulberry32): isti datum → isti izbor. */
@@ -82,9 +81,6 @@ export function planPesama(pesme: Pesma[], pocetak: string, dana: number): Dnevn
   return odSidra(pocetak, dana, (o, k) => planPesamaOd(pesme, o, k));
 }
 
-export function planFilmova(filmovi: Film[], pocetak: string, dana: number): DnevniPlanFilmova[] {
-  return odSidra(pocetak, dana, (o, k) => planFilmovaOd(filmovi, o, k));
-}
 
 /**
  * Za svaki dan bira 10 artikala:
@@ -250,34 +246,7 @@ function planPesamaOd(pesme: Pesma[], pocetak: string, dana: number): DnevniPlan
   return plan;
 }
 
-export type DnevniPlanFilmova = { datum: string; filmovi: Film[] };
-
-/**
- * Za svaki dan bira 3 kadra: prvo filmovi koji su najmanje puta bili, nasumično među jednakima.
- * Film se ne ponavlja dok ima neiskorišćenih, a kad se krug završi, ne ponavlja se onaj od juče.
- */
-function planFilmovaOd(filmovi: Film[], pocetak: string, dana: number): DnevniPlanFilmova[] {
-  if (filmovi.length < FILMOVA_PO_DANU) throw new Error("Premalo filmova za jedan dan.");
-  const koriscen = new Map<string, number>(filmovi.map((f) => [f.slika, 0]));
-  let juce = new Set<string>();
-  const plan: DnevniPlanFilmova[] = [];
-  for (let d = 0; d < dana; d++) {
-    const datum = dodajDane(pocetak, d);
-    const rnd = slucajni(semeIzTeksta(`film:${datum}`));
-    const kljuc = new Map(filmovi.map((f) => [f.slika, rnd()]));
-    const poRedu = [...filmovi].sort(
-      (a, b) =>
-        koriscen.get(a.slika)! - koriscen.get(b.slika)! ||
-        Number(juce.has(a.slika)) - Number(juce.has(b.slika)) ||
-        kljuc.get(a.slika)! - kljuc.get(b.slika)!,
-    );
-    const izabrani = poRedu.slice(0, FILMOVA_PO_DANU);
-    for (const f of izabrani) koriscen.set(f.slika, koriscen.get(f.slika)! + 1);
-    juce = new Set(izabrani.map((f) => f.slika));
-    plan.push({ datum, filmovi: izabrani });
-  }
-  return plan;
-}
+export { planFilmova, type DnevniPlanFilmova };
 
 /** SQL tekst u jednostrukim navodnicima. */
 const q = (s: string) => `'${s.replace(/'/g, "''")}'`;
@@ -311,8 +280,8 @@ export function seedSql(opcije: {
   datumCenovnika: string;
   /** Katalog pesama za „Pogodi pesmu”. Bez njega se segment 1 ne pravi. */
   pesme?: Pesma[];
-  /** Kadrovi za „Pogodi domaći film/seriju”. Bez njih se segment 4 ne pravi. */
-  filmovi?: Film[];
+  /** Kadrovi i raspored za „Pogodi domaći film/seriju” (films.json). Bez njih se segment 4 ne pravi. */
+  filmovi?: Pick<UcitaniFilmovi, "pocetak" | "naslovi" | "filmovi">;
   /** Joker pitanja (po datumu). Dan bez pitanja nema segment 5. */
   jokeri?: Joker[];
   /** Pojmovi za „Šta se više gugla”. Bez njih se pravi samo segment 2. */
@@ -450,12 +419,12 @@ export function seedSql(opcije: {
       });
     }
   }
-  if (filmovi?.length) {
+  if (filmovi?.filmovi.length) {
     redovi.push(
       "",
       "-- Filmovi i serije (films.json) i njihovi kadrovi.",
     );
-    for (const f of filmovi) {
+    for (const f of filmovi.filmovi) {
       const alias = f.alias.length ? `array[${f.alias.map(q).join(", ")}]::text[]` : "'{}'::text[]";
       redovi.push(
         `insert into public.films (title, aliases) values (${q(f.naslov)}, ${alias})

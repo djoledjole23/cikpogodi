@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { PGlite } from "@electric-sql/pglite";
 import { beforeAll, describe, expect, it } from "vitest";
-import { ucitajFilmove } from "@/lib/content/films";
+import { filmoviZaDan, ucitajFilmove } from "@/lib/content/films";
 import { ucitajProizvode } from "@/lib/content/products";
 import { planFilmova, seedSql } from "@/lib/content/seed";
 import { postojeciKadrovi } from "@/lib/content/slike";
@@ -31,17 +31,17 @@ beforeAll(async () => {
     await pg.exec(readFileSync(join(koren, "supabase/migrations", f), "utf8"));
   }
   const proizvodi = ucitajProizvode(json("products.json"));
-  const seed = seedSql({ proizvodi: proizvodi.proizvodi, datumCenovnika: proizvodi.datumCenovnika, filmovi: ucitani.filmovi, pocetak: POCETAK, dana: 14 });
+  const seed = seedSql({ proizvodi: proizvodi.proizvodi, datumCenovnika: proizvodi.datumCenovnika, filmovi: ucitani, pocetak: POCETAK, dana: 14 });
   await pg.exec(seed);
   await pg.exec(seed); // drugi put: bez duplikata i bez greške
-  const naslovi = ["Maratonci trče počasni krug", "Mrtav 'ladan", "Nož", "Montevideo, Bog te video!", "Balkanski špijun", "Zona Zamfirova", "Toma", "Parada"];
+  const naslovi = ["Maratonci trče počasni krug", "Mrtav 'ladan", "Klan", "Montevideo, Bog te video!", "Balkanski špijun", "Zona Zamfirova", "Toma", "Parada"];
   await pg.exec(`
     insert into public.daily_quiz (quiz_date, status) values ('${DAN}', 'published');
     ${naslovi
       .map(
         (n, i) => `insert into public.daily_quiz_items (quiz_date, segment, position, film_still_id, snapshot)
       select '${DAN}', 4, ${i + 1}, s.id, jsonb_build_object('naslov', f.title, 'alias', to_jsonb(f.aliases), 'slika', s.image_url)
-      from public.films f join public.film_stills s on s.film_id = f.id where f.title = '${n.replace(/'/g, "''")}';`,
+      from public.films f join public.film_stills s on s.film_id = f.id where f.title = '${n.replace(/'/g, "''")}' order by s.id limit 1;`,
       )
       .join("\n")}
   `);
@@ -49,42 +49,63 @@ beforeAll(async () => {
 });
 
 describe("films.json i raspored", () => {
-  it("87 kadrova: fajl postoji, a adresa ne odaje naslov", () => {
-    expect(ucitani.filmovi.length).toBe(87);
+  it("120 naslova po 3 kadra (40 lakih, 40 srednjih, 40 teških): fajl postoji, a adresa ne odaje naslov", () => {
+    expect(ucitani.naslovi.length).toBe(120);
+    expect(ucitani.filmovi.length).toBe(360);
     expect(ucitani.izbaceni).toEqual([]);
-    expect(new Set(ucitani.filmovi.map((f) => f.slika)).size).toBe(87);
-    for (const f of ucitani.filmovi) {
-      expect(existsSync(join(koren, "public", f.slika)), f.naslov).toBe(true);
-      expect(f.slika).toMatch(/^\/kadrovi\/[0-9a-f]{14}\.webp$/);
+    for (const t of ["laka", "srednja", "teska"]) expect(ucitani.naslovi.filter((n) => n.tezina === t).length).toBe(40);
+    expect(new Set(ucitani.filmovi.map((f) => f.slika)).size).toBe(360);
+    for (const f of [...ucitani.filmovi.map((x) => x.slika), ...ucitani.arhiva]) {
+      expect(existsSync(join(koren, "public", f)), f).toBe(true);
+      expect(f).toMatch(/^\/kadrovi\/[0-9a-f]{14}\.webp$/);
     }
-    // u folderu nema ničega osim tih 87 slika (da ne ostane fajl sa naslovom u imenu)
-    expect(readdirSync(join(koren, "public/kadrovi")).sort()).toEqual(ucitani.filmovi.map((f) => f.slika.replace("/kadrovi/", "")).sort());
+    // u folderu nema ničega osim tih kadrova i arhive (da ne ostane fajl sa naslovom u imenu)
+    expect(readdirSync(join(koren, "public/kadrovi")).sort()).toEqual(
+      [...ucitani.filmovi.map((f) => f.slika), ...ucitani.arhiva].map((s) => s.replace("/kadrovi/", "")).sort(),
+    );
   });
 
-  it("odbija adresu koja odaje naslov, izbacuje film bez fotografije", () => {
-    expect(() => ucitajFilmove({ filmovi: [{ naslov: "Ko to tamo peva", slika: "/kadrovi/ko-to-tamo-peva.jpg" }] })).toThrow();
-    expect(() => ucitajFilmove({ filmovi: [{ naslov: "Nož", slika: "/kadrovi/a.webp" }, { naslov: "NOZ", slika: "/kadrovi/b.webp" }] })).toThrow();
-    expect(() => ucitajFilmove({})).toThrow();
-    const u = ucitajFilmove({ filmovi: [{ naslov: "A film", slika: "/kadrovi/1.webp" }, { naslov: "B film" }, { naslov: "C film", slika: "/kadrovi/3.webp" }] }, new Set(["/kadrovi/1.webp"]));
-    expect(u.filmovi.map((f) => f.naslov)).toEqual(["A film"]);
-    expect(u.izbaceni.map((x) => x.razlog)).toEqual(["nema fotografiju", "fotografije nema u public/"]);
-  });
-
-  it("14 dana po 3 kadra: bez ponavljanja dok ih ima, i nikad isti film dva dana zaredom", () => {
-    const plan = planFilmova(ucitani.filmovi, POCETAK, 14);
-    const prvih9 = plan.slice(0, 9).flatMap((d) => d.filmovi.map((f) => f.slika));
-    expect(new Set(prvih9).size).toBe(27);
-    plan.forEach((dan, i) => {
-      expect(dan.filmovi.length).toBe(3);
-      expect(new Set(dan.filmovi.map((f) => f.slika)).size).toBe(3);
-      if (i > 0) for (const f of dan.filmovi) expect(plan[i - 1].filmovi.includes(f), `${dan.datum} ${f.naslov}`).toBe(false);
+  it("odbija adresu koja odaje naslov, dupli naslov i naslov bez težine; izbacuje naslov bez 3 kadra", () => {
+    const k = (...x: string[]) => x.map((i) => `/kadrovi/${i}.webp`);
+    const sve = (dodatak: object[]) => ({
+      pocetak: "2026-12-16",
+      filmovi: [
+        { naslov: "A film", tezina: "laka", kadrovi: k("a1", "a2", "a3") },
+        { naslov: "B film", tezina: "srednja", kadrovi: k("b1", "b2", "b3") },
+        { naslov: "C film", tezina: "teska", kadrovi: k("c1", "c2", "c3") },
+        ...dodatak,
+      ],
     });
-    const broj = new Map<string, number>();
-    for (const f of plan.flatMap((d) => d.filmovi)) broj.set(f.slika, (broj.get(f.slika) ?? 0) + 1);
-    expect(broj.size).toBe(42);
-    expect(Math.max(...broj.values())).toBe(1);
-    expect(planFilmova(ucitani.filmovi, POCETAK, 14)).toEqual(plan);
-    expect(() => planFilmova(ucitani.filmovi.slice(0, 2), POCETAK, 1)).toThrow();
+    expect(() => ucitajFilmove(sve([{ naslov: "Ko to tamo peva", tezina: "laka", kadrovi: ["/kadrovi/ko-to-tamo-peva.jpg", ...k("x", "y")] }]))).toThrow();
+    expect(() => ucitajFilmove(sve([{ naslov: "a FILM", tezina: "laka", kadrovi: k("d1", "d2", "d3") }]))).toThrow();
+    expect(() => ucitajFilmove(sve([{ naslov: "D film", kadrovi: k("d1", "d2", "d3") }]))).toThrow();
+    expect(() => ucitajFilmove({ filmovi: [] })).toThrow();
+    const u = ucitajFilmove(sve([{ naslov: "D film", tezina: "laka", kadrovi: k("d1", "d2") }]));
+    expect(u.naslovi.map((f) => f.naslov)).toEqual(["A film", "B film", "C film"]);
+    expect(u.izbaceni.map((x) => x.razlog)).toEqual(["nema 3 kadra"]);
+  });
+
+  it("svakog dana lak, srednji i težak naslov; krug od 40 dana, pa sledeći kadar", () => {
+    const p = ucitani.pocetak;
+    const prvi = planFilmova(ucitani, p, 120);
+    const po = (t: string) => ucitani.naslovi.filter((n) => n.tezina === t);
+    prvi.forEach((dan) => {
+      expect(dan.filmovi.length).toBe(3);
+      ["laka", "srednja", "teska"].forEach((t, i) => expect(po(t).some((n) => n.naslov === dan.filmovi[i].naslov), `${dan.datum} ${t}`).toBe(true));
+    });
+    // 120 dana = svaki od 360 kadrova tačno jednom
+    expect(new Set(prvi.flatMap((d) => d.filmovi.map((f) => f.slika))).size).toBe(360);
+    // u krugu od 40 dana svaki naslov tačno jednom, i to sa istim kadrom
+    for (let krug = 0; krug < 3; krug++) {
+      const dani = prvi.slice(krug * 40, krug * 40 + 40).flatMap((d) => d.filmovi);
+      expect(new Set(dani.map((f) => f.naslov)).size).toBe(120);
+      for (const f of dani) expect(ucitani.naslovi.find((n) => n.naslov === f.naslov)!.kadrovi[krug]).toBe(f.slika);
+    }
+    // isti naslov se vraća posle tačno 40 dana, sa sledećim kadrom; posle 120 dana ponovo prvi kadar
+    expect(filmoviZaDan(ucitani, "2027-01-25")[0].naslov).toBe(prvi[0].filmovi[0].naslov);
+    expect(filmoviZaDan(ucitani, "2027-04-15")).toEqual(prvi[0].filmovi);
+    // isti datum, isti kadrovi (ne zavisi od toga kad se dan upiše)
+    expect(planFilmova(ucitani, "2026-12-20", 3)).toEqual(prvi.slice(4, 7));
   });
 
   it("seed: filmovi, kadrovi i stavke su u bazi; spisak filmova više nije javan", async () => {
@@ -92,7 +113,7 @@ describe("films.json i raspored", () => {
       `select (select count(*) from public.films)::int as filmova, (select count(*) from public.film_stills)::int as kadrova,
               (select count(*) from public.daily_quiz_items where segment = 4 and quiz_date < '2030-01-01')::int as stavki`,
     );
-    expect(n).toEqual({ filmova: 87, kadrova: 87, stavki: 42 });
+    expect(n).toEqual({ filmova: 120, kadrova: 360, stavki: 42 });
     const polise = await db.query<{ policyname: string }>(`select policyname from pg_policies where tablename in ('films', 'film_stills')`);
     expect(polise).toEqual([]);
   });
@@ -126,8 +147,8 @@ describe("segment 4: pogodi domaći film/seriju", () => {
     // 2 Mrtav 'ladan: bez apostrofa, pa „hladan”
     r = await odgovor({ tekst: "Mrtav ladan" });
     expect(r.ocena.tacno).toBe(true);
-    // 3 Nož: ćirilicom; kratak naslov ne trpi omašku
-    r = await odgovor({ tekst: "НОЖ" });
+    // 3 Klan: ćirilicom; kratak naslov ne trpi omašku
+    r = await odgovor({ tekst: "КЛАН" });
     expect(r.ocena.tacno).toBe(true);
     // 4 Montevideo: kraći oblik
     r = await odgovor({ tekst: "montevideo" });
