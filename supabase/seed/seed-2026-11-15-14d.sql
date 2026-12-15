@@ -3875,15 +3875,15 @@ insert into public.films (title, aliases) values ('Sedam i po', array['7 i po']:
   on conflict (title) do update set aliases = excluded.aliases, active = true;
 insert into public.film_stills (film_id, image_url) select id, '/kadrovi/d906a1bbc90d77.webp' from public.films where title = 'Sedam i po'
   on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Kad budem mrtav i beo', array['Kad budem mrtav i beо']::text[])
+insert into public.films (title, aliases) values ('Kad budem mrtav i beo', '{}'::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
 insert into public.film_stills (film_id, image_url) select id, '/kadrovi/8744817095f6c0.webp' from public.films where title = 'Kad budem mrtav i beo'
   on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Kad budem mrtav i beo', array['Kad budem mrtav i beо']::text[])
+insert into public.films (title, aliases) values ('Kad budem mrtav i beo', '{}'::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
 insert into public.film_stills (film_id, image_url) select id, '/kadrovi/c11705eba2a8ea.webp' from public.films where title = 'Kad budem mrtav i beo'
   on conflict (image_url) do nothing;
-insert into public.films (title, aliases) values ('Kad budem mrtav i beo', array['Kad budem mrtav i beо']::text[])
+insert into public.films (title, aliases) values ('Kad budem mrtav i beo', '{}'::text[])
   on conflict (title) do update set aliases = excluded.aliases, active = true;
 insert into public.film_stills (film_id, image_url) select id, '/kadrovi/3b0c588eaf103f.webp' from public.films where title = 'Kad budem mrtav i beo'
   on conflict (image_url) do nothing;
